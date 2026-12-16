@@ -414,7 +414,7 @@ export const ui: Record<Lang, Dict> = {
     contact: {
       title: 'Hablemos',
       subtitle:
-        'Estoy abierto a empleo y colaboraciones en IA, datos y desarrollo de software. Disponibilidad: media jornada (hasta 30 h/semana) hasta terminar el máster y jornada completa desde julio de 2027. Escríbeme por email o desde el formulario.',
+        'Estoy abierto a empleo y colaboraciones en IA, datos y desarrollo de software. Escríbeme por email o desde el formulario.',
       email: EMAIL,
       linkedin: 'linkedin.com/in/dapillco47',
       github: 'github.com/davidpill47',
@@ -740,7 +740,7 @@ export const ui: Record<Lang, Dict> = {
     contact: {
       title: "Let's talk",
       subtitle:
-        "I'm open to jobs and collaborations in AI, data and software development. Availability: part-time (up to 30 h/week) until I finish my master's, and full-time from July 2027. Email me or use the form.",
+        "I'm open to jobs and collaborations in AI, data and software development. Email me or use the form.",
       email: EMAIL,
       linkedin: 'linkedin.com/in/dapillco47',
       github: 'github.com/davidpill47',
