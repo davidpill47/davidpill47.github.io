@@ -6,23 +6,22 @@ interface Props {
 }
 
 const { lang } = Astro.props
-const t = ui[lang].contact
+const d = ui[lang]
+const t = d.contact
 ---
 
-<section id="contact">
+<section id="contact" class="section--alt" aria-labelledby="contact-title">
   <div class="section__inner">
-    <h2 class="section__title">{t.title}</h2>
+    <h2 class="section__title" id="contact-title">{t.title}</h2>
 
     <div class="contact__layout">
-
-      <!-- Left: info -->
       <div class="contact__info">
         <p class="contact__subtitle">{t.subtitle}</p>
 
         <div class="contact__links">
           <a href={`mailto:${t.email}`} class="contact__link">
             <div class="contact__link-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
               </svg>
@@ -31,14 +30,14 @@ const t = ui[lang].contact
               <span class="contact__link-label">Email</span>
               <span class="contact__link-value">{t.email}</span>
             </div>
-            <svg class="contact__link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" class="contact__link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M7 17L17 7M17 7H7M17 7v10"/>
             </svg>
           </a>
 
-          <a href={`https://${t.linkedin}`} target="_blank" rel="noopener noreferrer" class="contact__link">
+          <a href={`https://${t.linkedin}`} target="_blank" rel="noopener noreferrer" class="contact__link" aria-label={`LinkedIn: ${t.linkedin} ${d.a11y.external}`}>
             <div class="contact__link-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
                 <rect x="2" y="9" width="4" height="12"/>
                 <circle cx="4" cy="4" r="2"/>
@@ -48,14 +47,14 @@ const t = ui[lang].contact
               <span class="contact__link-label">LinkedIn</span>
               <span class="contact__link-value">{t.linkedin}</span>
             </div>
-            <svg class="contact__link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" class="contact__link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M7 17L17 7M17 7H7M17 7v10"/>
             </svg>
           </a>
 
-          <a href={`https://${t.github}`} target="_blank" rel="noopener noreferrer" class="contact__link">
+          <a href={`https://${t.github}`} target="_blank" rel="noopener noreferrer" class="contact__link" aria-label={`GitHub: ${t.github} ${d.a11y.external}`}>
             <div class="contact__link-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
               </svg>
             </div>
@@ -63,49 +62,59 @@ const t = ui[lang].contact
               <span class="contact__link-label">GitHub</span>
               <span class="contact__link-value">{t.github}</span>
             </div>
-            <svg class="contact__link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg aria-hidden="true" class="contact__link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M7 17L17 7M17 7H7M17 7v10"/>
             </svg>
           </a>
         </div>
       </div>
 
-      <!-- Right: form -->
-      <form class="contact__form" id="contact-form">
+      <form
+        class="contact__form"
+        id="contact-form"
+        action="https://formspree.io/f/xgorzjdg"
+        method="POST"
+        data-sending={t.formSending}
+        data-ok={t.formOk}
+        data-error={t.formError}
+      >
         <div class="form__group">
           <label class="form__label" for="name">{t.formName}</label>
-          <input class="form__input" type="text" id="name" name="name" required autocomplete="name" />
+          <input class="form__input" type="text" id="name" name="name" required autocomplete="name" maxlength="120" />
         </div>
 
         <div class="form__group">
           <label class="form__label" for="email">{t.formEmail}</label>
-          <input class="form__input" type="email" id="email" name="email" required autocomplete="email" />
+          <input class="form__input" type="email" id="email" name="email" required autocomplete="email" maxlength="200" />
         </div>
 
         <div class="form__group">
           <label class="form__label" for="message">{t.formMessage}</label>
-          <textarea class="form__textarea" id="message" name="message" rows="5" required></textarea>
+          <textarea class="form__textarea" id="message" name="message" rows="5" required maxlength="5000"></textarea>
         </div>
 
-        <button type="submit" class="form__btn">
+        <!-- Campo trampa para bots (Formspree lo descarta si viene relleno) -->
+        <div class="form__trap" aria-hidden="true">
+          <label for="_gotcha">No rellenar</label>
+          <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="_language" value={lang} />
+
+        <button type="submit" class="btn btn--primary form__btn">
           <span class="form__btn-text">{t.formSend}</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="22" y1="2" x2="11" y2="13"/>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
           </svg>
         </button>
 
-        <p class="form__note" id="form-status"></p>
+        <p class="form__note" id="form-status" role="status" aria-live="polite"></p>
       </form>
-
     </div>
   </div>
 </section>
 
 <style>
-  section {
-    padding: 5rem 2rem 7rem;
-  }
 
   .contact__layout {
     display: grid;
@@ -134,7 +143,8 @@ const t = ui[lang].contact
     align-items: center;
     gap: 0.875rem;
     padding: 0.875rem 1rem;
-    background: var(--color-surface);
+    min-height: 64px;
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 10px;
     text-decoration: none;
@@ -199,7 +209,7 @@ const t = ui[lang].contact
     display: flex;
     flex-direction: column;
     gap: 1.1rem;
-    background: var(--color-surface);
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 14px;
     padding: 1.75rem;
@@ -224,57 +234,53 @@ const t = ui[lang].contact
     font-family: var(--font-body);
     font-size: 0.9rem;
     color: var(--color-text-primary);
-    background: var(--color-surface-2);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 8px;
-    padding: 0.65rem 0.875rem;
-    outline: none;
+    padding: 0.7rem 0.875rem;
+    min-height: 44px;
     transition: border-color 0.2s, box-shadow 0.2s;
     resize: none;
     width: 100%;
   }
 
-  .form__input:focus,
-  .form__textarea:focus {
+  .form__input:focus-visible,
+  .form__textarea:focus-visible {
+    outline: none;
     border-color: var(--color-accent);
     box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.12);
   }
 
   .form__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 0.75rem 1.5rem;
-    background: var(--color-accent);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
     width: 100%;
     margin-top: 0.25rem;
   }
 
-  .form__btn:hover {
-    background: var(--color-accent-hover);
-    transform: translateY(-1px);
+  .form__btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
+    transform: none;
   }
 
-  .form__btn:active {
-    transform: translateY(0);
+  .form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
+
+  .contact__form { position: relative; }
 
   .form__note {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
     text-align: center;
-    color: var(--color-accent);
-    min-height: 1rem;
+    min-height: 1.3rem;
   }
+
+  .form__note[data-state='ok'] { color: var(--color-success); }
+  .form__note[data-state='error'] { color: var(--color-error); }
 
   @media (max-width: 768px) {
     .contact__layout {
@@ -285,36 +291,38 @@ const t = ui[lang].contact
 </style>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement
-  const status = document.getElementById('form-status') as HTMLParagraphElement
-  const btn = form?.querySelector('.form__btn') as HTMLButtonElement
-  const btnText = form?.querySelector('.form__btn-text') as HTMLSpanElement
+  const form = document.getElementById('contact-form') as HTMLFormElement | null
+  const status = document.getElementById('form-status') as HTMLParagraphElement | null
+  const btn = form?.querySelector<HTMLButtonElement>('.form__btn')
+  const btnText = form?.querySelector<HTMLSpanElement>('.form__btn-text')
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault()
+    if (!form || !status || !btn || !btnText) return
 
-    btnText.textContent = '...'
+    const label = btnText.textContent
+    btnText.textContent = form.dataset.sending ?? '…'
     btn.disabled = true
+    status.textContent = ''
+    delete status.dataset.state
 
-    const data = new FormData(form)
-    const res = await fetch('https://formspree.io/f/xgorzjdg', {
-      method: 'POST',
-      body: data,
-      headers: { Accept: 'application/json' }
-    })
-
-    if (res.ok) {
-      status.textContent = '✓ Mensaje enviado correctamente'
-      status.style.color = '#0ea5a0'
-      form.reset()
-    } else {
-      status.textContent = '✗ Algo salió mal, intenta de nuevo'
-      status.style.color = '#e24b4a'
+    let ok = false
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+      ok = res.ok
+    } catch {
+      ok = false
     }
 
-    btn.disabled = false
-    btnText.textContent = document.documentElement.lang === 'en' ? 'Send message' : 'Enviar mensaje'
+    status.dataset.state = ok ? 'ok' : 'error'
+    status.textContent = (ok ? form.dataset.ok : form.dataset.error) ?? ''
+    if (ok) form.reset()
 
-    setTimeout(() => { status.textContent = '' }, 4000)
+    btn.disabled = false
+    btnText.textContent = label
   })
 </script>

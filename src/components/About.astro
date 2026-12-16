@@ -9,109 +9,88 @@ const { lang } = Astro.props
 const t = ui[lang].about
 ---
 
-<section id="about">
+<section id="about" class="section--alt" aria-labelledby="about-title">
   <div class="section__inner">
-    <h2 class="section__title">{t.title}</h2>
+    <h2 class="section__title" id="about-title">{t.title}</h2>
 
-    <div class="about__layout">
-      <p class="about__body">{t.body}</p>
-
-      <div class="about__stats">
-        <div class="stat">
-          <span class="stat__value">{t.stat1.value}</span>
-          <span class="stat__label">{t.stat1.label}</span>
-        </div>
-        <div class="stat">
-          <span class="stat__value">{t.stat2.value}</span>
-          <span class="stat__label">{t.stat2.label}</span>
-        </div>
-        <div class="stat">
-          <span class="stat__value">{t.stat3.value}</span>
-          <span class="stat__label">{t.stat3.label}</span>
-        </div>
+    <div class="about__layout reveal">
+      <div class="about__body">
+        {t.paragraphs.map((p) => <p>{p}</p>)}
       </div>
+
+      <dl class="about__stats">
+        {t.stats.map((s) => (
+          <div class="stat">
+            <dt class="stat__label">{s.label}</dt>
+            <dd class="stat__value">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </div>
 </section>
 
 <style>
-  section {
-    padding: 5rem 2rem;
-    background: var(--color-surface);
-  }
-
   .about__layout {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 3rem;
+    grid-template-columns: 1fr 260px;
+    gap: 4rem;
     align-items: center;
     margin-top: 2rem;
   }
 
   .about__body {
-    font-size: 1.05rem;
-    color: var(--color-text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 660px;
+    font-size: 1.04rem;
     line-height: 1.8;
-    max-width: 620px;
+    color: var(--color-text-secondary);
+  }
+
+  .about__body p:first-child {
+    color: var(--color-text-primary);
   }
 
   .about__stats {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-  }
-  @media (max-width: 768px) {
-  .about__layout {
-    grid-template-columns: 1fr;
-  }
-
-  .about__stats {
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
+    gap: 0.875rem;
   }
 
   .stat {
-    min-width: 80px;
-    flex: 1;
-  }
-}
-
-  .stat {
-    text-align: center;
-    padding: 1rem 1.5rem;
-    background: var(--color-surface-2);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: 12px;
-    min-width: 110px;
+    border-radius: var(--radius-md);
   }
 
   .stat__value {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
+    font-family: var(--font-mono);
+    font-size: 1.85rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     color: var(--color-accent);
     line-height: 1;
-    margin-bottom: 0.3rem;
   }
 
   .stat__label {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     color: var(--color-text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
   }
 
-  @media (max-width: 768px) {
-    .about__layout {
-      grid-template-columns: 1fr;
-    }
-
-    .about__stats {
-      flex-direction: row;
-      justify-content: center;
-    }
+  @media (max-width: 860px) {
+    .about__layout { grid-template-columns: 1fr; gap: 2rem; }
+    .about__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .stat { padding: 0.85rem 0.8rem; }
+    .stat__value { font-size: 1.4rem; }
+    .stat__label { font-size: 0.66rem; }
   }
 </style>

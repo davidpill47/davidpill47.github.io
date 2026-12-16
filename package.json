@@ -12,6 +12,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/syne": "^5.3.1",
     "@tailwindcss/vite": "^4.2.2",
     "astro": "^6.1.8",
     "tailwindcss": "^4.2.2"

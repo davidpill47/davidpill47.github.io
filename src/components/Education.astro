@@ -9,294 +9,187 @@ const { lang } = Astro.props
 const t = ui[lang].education
 ---
 
-<section id="education">
+<section id="education" aria-labelledby="education-title">
   <div class="section__inner">
-    <h2 class="section__title">{t.title}</h2>
+    <h2 class="section__title" id="education-title">{t.title}</h2>
 
     <div class="edu__layout">
-
-      <!-- Degrees -->
-      <div class="edu__col">
-        <p class="edu__col-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      <div>
+        <h3 class="edu__col-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" />
           </svg>
-          {lang === 'es' ? 'Formación académica' : 'Academic background'}
-        </p>
-
-        <div class="degrees">
+          {t.degreesLabel}
+        </h3>
+        <ol class="degrees">
           {t.degrees.map((deg) => (
-            <div class="degree-card">
-              <div class="degree-card__accent"></div>
-              <div class="degree-card__content">
-                <p class="degree-card__period">{deg.period}</p>
-                <h3 class="degree-card__title">{deg.degree}</h3>
-                <p class="degree-card__school">{deg.school}</p>
-                {deg.note && (
-                  <span class="degree-card__note">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                    </svg>
-                    {deg.note}
-                  </span>
-                )}
-              </div>
-            </div>
+            <li class="degree-card reveal">
+              <p class="degree-card__period">{deg.period}</p>
+              <h4 class="degree-card__title">{deg.degree}</h4>
+              <p class="degree-card__school">{deg.school}</p>
+              {deg.detail && <p class="degree-card__detail">{deg.detail}</p>}
+              {deg.notes && (
+                <ul class="degree-card__notes">
+                  {deg.notes.map((note) => (
+                    <li class="chip chip--accent">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
-      <!-- Certifications -->
-      <div class="edu__col">
-        <p class="edu__col-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="8" r="6"/>
-            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+      <div>
+        <h3 class="edu__col-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="6" /><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
           </svg>
-          {lang === 'es' ? 'Certificaciones' : 'Certifications'}
-        </p>
-
-        <div class="certs">
+          {t.certsLabel}
+        </h3>
+        <ul class="certs">
           {t.certs.map((cert) => (
-            <div class="cert-card">
-              <div class="cert-card__icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <circle cx="12" cy="8" r="6"/>
-                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
-                </svg>
-              </div>
+            <li class="cert-card reveal">
+              <span class="cert-card__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
               <div class="cert-card__info">
                 <p class="cert-card__name">{cert.name}</p>
-                <p class="cert-card__meta">
-                  <span>{cert.issuer}</span>
-                  <span class="cert-card__dot"></span>
-                  <span class="cert-card__year">{cert.year}</span>
-                </p>
+                <p class="cert-card__meta">{cert.issuer} · {cert.year}</p>
               </div>
-              {cert.year !== 'En progreso' && cert.year !== 'In progress' && (
-                <div class="cert-card__badge">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                </div>
-              )}
-              {(cert.year === 'En progreso' || cert.year === 'In progress') && (
-                <div class="cert-card__badge cert-card__badge--pending">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
-                  </svg>
-                </div>
-              )}
-            </div>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
 
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  section {
-    padding: 5rem 2rem;
-  }
-
   .edu__layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 3rem;
-    margin-top: 2.5rem;
+    margin-top: 2.25rem;
   }
 
   .edu__col-label {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
+    font-weight: 400;
     color: var(--color-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
   }
+
 
   /* ── Degrees ── */
   .degrees {
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
   }
 
   .degree-card {
-    display: flex;
-    gap: 0;
+    padding: 1.1rem 1.35rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-
-  .degree-card:hover {
-    border-color: var(--color-accent);
-    transform: translateX(3px);
-  }
-
-  .degree-card__accent {
-    width: 3px;
-    flex-shrink: 0;
-    background: var(--color-accent);
-    border-radius: 0;
-  }
-
-  .degree-card__content {
-    padding: 1rem 1.25rem;
-    flex: 1;
+    border-left: 3px solid var(--color-accent-bright);
+    border-radius: var(--radius-md);
   }
 
   .degree-card__period {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     color: var(--color-text-secondary);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
   }
 
   .degree-card__title {
     font-family: var(--font-display);
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: var(--color-text-primary);
     line-height: 1.3;
-    margin-bottom: 0.25rem;
+    color: var(--color-text-primary);
   }
 
   .degree-card__school {
-    font-size: 0.8rem;
+    font-size: 0.86rem;
     color: var(--color-text-secondary);
-    margin-bottom: 0.4rem;
   }
 
-  .degree-card__note {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.7rem;
-    color: var(--color-accent);
-    background: rgba(var(--accent-rgb), 0.08);
-    border: 1px solid rgba(var(--accent-rgb), 0.2);
-    border-radius: 999px;
-    padding: 0.15rem 0.6rem;
+  .degree-card__detail {
+    margin-top: 0.4rem;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  .degree-card__notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
   }
 
   /* ── Certs ── */
   .certs {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .cert-card {
     display: flex;
     align-items: center;
     gap: 0.875rem;
+    padding: 0.85rem 1rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 0.875rem 1rem;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-
-  .cert-card:hover {
-    border-color: var(--color-accent);
-    transform: translateX(3px);
+    border-radius: var(--radius-md);
   }
 
   .cert-card__icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: rgba(var(--accent-rgb), 0.08);
-    border: 1px solid rgba(var(--accent-rgb), 0.2);
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-accent);
+    width: 34px;
+    height: 34px;
     flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    color: var(--color-accent);
+    background: rgba(var(--accent-rgb), 0.08);
+    border: 1px solid rgba(var(--accent-rgb), 0.2);
   }
 
-  .cert-card__info {
-    flex: 1;
-    min-width: 0;
-  }
+  .cert-card__info { min-width: 0; }
 
   .cert-card__name {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 500;
+    line-height: 1.35;
     color: var(--color-text-primary);
-    margin-bottom: 0.2rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .cert-card__meta {
-    display: flex;
-    align-items: center;
-    gap: 5px;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     color: var(--color-text-secondary);
   }
 
-  .cert-card__dot {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: var(--color-text-secondary);
-    opacity: 0.4;
-    flex-shrink: 0;
-  }
 
-  .cert-card__year {
-    color: var(--color-accent);
+  @media (max-width: 860px) {
+    .edu__layout { grid-template-columns: 1fr; gap: 2.25rem; }
   }
-
-  .cert-card__badge {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: rgba(var(--accent-rgb), 0.1);
-    border: 1px solid rgba(var(--accent-rgb), 0.3);
-    color: var(--color-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .cert-card__badge--pending {
-    background: rgba(234, 179, 8, 0.1);
-    border-color: rgba(234, 179, 8, 0.3);
-    color: #ca8a04;
-  }
-
-  @media (max-width: 768px) {
-  .edu__layout {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .degree-card {
-    overflow: hidden;
-  }
-
-  .cert-card__name {
-    white-space: normal;
-    overflow: visible;
-    text-overflow: unset;
-  }
-  }
-  
 </style>

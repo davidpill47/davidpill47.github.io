@@ -1,250 +1,618 @@
+// ─────────────────────────────────────────────────────────────
+// i18n.ts — Todo el contenido de la web, en español e inglés.
+// Para cambiar un texto, edítalo aquí: los componentes solo lo pintan.
+// ─────────────────────────────────────────────────────────────
+
 export type Lang = 'es' | 'en'
 
-export const ui = {
+export interface Metric { value: string; label: string }
+
+export interface FeaturedProject {
+  name: string
+  context: string
+  summary: string
+  role?: string
+  bullets: string[]
+  metrics: Metric[]
+  stack: string[]
+  image?: { src: string; alt: string; width: number; height: number }
+  code?: string
+  demo?: string
+  note?: string
+}
+
+export interface OtherProject {
+  name: string
+  context: string
+  desc: string
+  stack: string[]
+  code?: string
+  note?: string
+}
+
+export interface Dict {
+  meta: { title: string; description: string; locale: string }
+  a11y: { skip: string; menu: string; theme: string; langSwitch: string; external: string }
+  nav: { about: string; projects: string; research: string; experience: string; skills: string; education: string; contact: string }
+  hero: {
+    status: string
+    greeting: string
+    name: string
+    role: string
+    pitch: string
+    badges: string[]
+    btnProjects: string
+    btnCV: string
+    btnContact: string
+    cvHref: string
+    cvFile: string
+  }
+  about: { title: string; paragraphs: string[]; stats: Metric[] }
+  projects: {
+    title: string
+    intro: string
+    featuredLabel: string
+    otherLabel: string
+    contribution: string
+    results: string
+    code: string
+    demo: string
+    featured: FeaturedProject[]
+    other: OtherProject[]
+  }
+  research: {
+    title: string
+    intro: string
+    interestsLabel: string
+    interests: string[]
+    items: { kind: string; title: string; where: string; period: string; desc: string; tags: string[] }[]
+  }
+  experience: {
+    title: string
+    jobs: { role: string; company: string; period: string; location: string; bullets: string[] }[]
+  }
+  skills: {
+    title: string
+    intro: string
+    usedIn: string
+    groups: { name: string; items: string[]; evidence: string }[]
+  }
+  education: {
+    title: string
+    degreesLabel: string
+    certsLabel: string
+    degrees: { degree: string; school: string; period: string; notes?: string[]; detail?: string }[]
+    certs: { name: string; issuer: string; year: string }[]
+  }
+  contact: {
+    title: string
+    subtitle: string
+    email: string
+    linkedin: string
+    github: string
+    formName: string
+    formEmail: string
+    formMessage: string
+    formSend: string
+    formSending: string
+    formOk: string
+    formError: string
+  }
+  footer: { built: string; source: string }
+  notFound: { title: string; text: string; back: string }
+}
+
+const EMAIL = 'contact.davidpill@gmail.com'
+
+export const ui: Record<Lang, Dict> = {
+  // ──────────────────────────────────────────────────────────
+  // ESPAÑOL
+  // ──────────────────────────────────────────────────────────
   es: {
-    // ── Navbar ──────────────────────────────────────────────
+    meta: {
+      title: 'David Pillco · Ingeniero en Computación · IA y sistemas interactivos',
+      description:
+        'Portfolio de David Pillco, ingeniero en computación en Madrid. Máster en Sistemas Interactivos Inteligentes (UAM). Proyectos de IA aplicada, sistemas adaptativos, accesibilidad y desarrollo de software.',
+      locale: 'es_ES',
+    },
+    a11y: {
+      skip: 'Saltar al contenido',
+      menu: 'Abrir o cerrar el menú',
+      theme: 'Cambiar entre tema claro y oscuro',
+      langSwitch: 'Read this page in English',
+      external: '(se abre en una pestaña nueva)',
+    },
     nav: {
-      about:       'Sobre mí',
-      skills:      'Habilidades',
-      experience:  'Experiencia',
-      projects:    'Proyectos',
-      education:   'Educación',
-      community:   'Comunidad',
-      contact:     'Contacto',
+      about: 'Sobre mí',
+      projects: 'Proyectos',
+      research: 'Investigación',
+      experience: 'Experiencia',
+      skills: 'Habilidades',
+      education: 'Formación',
+      contact: 'Contacto',
     },
 
-    // ── Hero ────────────────────────────────────────────────
     hero: {
-      greeting:    'Hola, soy',
-      name:        'David Pillco',
-      title:       'Ingeniero en Computación | IA, Sistemas & Desarrollo de Software',
-      bio:         'Ingeniero en Ciencias de la Computación con trayectoria internacional — Ecuador, Budapest, Madrid. Investigo IA aplicada a la educación en la UAM (beca de excelencia), donde participo en proyectos de investigación con proyección a publicación científica y construyo sistemas que aprenden. Miembro de GDG on Campus UAM. Creo que la tecnología de verdad se construye donde la curiosidad técnica se encuentra con trabajo en equipo.',
-      btnContact:  'Contáctame',
-      btnCV:       'Descargar CV',
-      location:    'Madrid, España',
-      badge1:      'IT Engineer',
-      badge2:      'GDG on Campus UAM',
+      status: 'Abierto a nuevas oportunidades',
+      greeting: 'Hola, soy',
+      name: 'David Pillco',
+      role: 'Ingeniero en Computación · IA aplicada y sistemas interactivos',
+      pitch:
+        'Aplico IA a problemas reales. Soy AI Developer en prácticas en HVR Energy, donde desarrollo modelos de mantenimiento predictivo y dashboards de monitorización, y curso el Máster en Sistemas Interactivos Inteligentes de la UAM con beca de excelencia, centrado en tutores inteligentes, LLMs y accesibilidad. Antes, más de 3 años en redes y soporte IT.',
+      badges: ['Madrid, España', 'Beca de Excelencia · UAM', 'Español nativo · Inglés B2'],
+      btnProjects: 'Ver proyectos',
+      btnCV: 'Descargar CV',
+      btnContact: 'Contactar',
+      cvHref: '/cv-david-pillco.pdf',
+      cvFile: 'CV_David_Pillco_Yaruqui_ES.pdf',
     },
 
-    // ── About ───────────────────────────────────────────────
     about: {
-      title:   'Sobre mí',
-      body:    'Mi camino va de redes físicas en Ecuador a sistemas inteligentes en Madrid, pasando por Data Science en Budapest. No solo estudio IA — la aplico: investigo generación automática de ejercicios con LLMs, construyo robots con ROS2 y modelizo comportamiento humano con sistemas adaptativos. Con bases sólidas en infraestructura IT, programación y análisis de datos, puedo contribuir desde el primer día en equipos técnicos exigentes.',
-      stat1:   { value: '3+',  label: 'años de experiencia' },
-      stat2:   { value: '3',   label: 'países' },
-      stat3:   { value: '4',   label: 'certificaciones' },
-      stat4:   { value: 'B2',     label: 'inglés' },
-      stat5:   { value: 'Nativo', label: 'español' },
-    },
-
-    // ── Skills ──────────────────────────────────────────────
-    skills: {
-      title: 'Habilidades',
-      categories: [
-        { name: 'Sistemas & OS',    tags: ['Windows Server', 'Linux', 'macOS', 'Virtualización'],                                    level: 90 },
-        { name: 'Redes',            tags: ['Cisco', 'TCP/IP', 'LAN/WAN', 'VPN', 'RDP'],                                             level: 80 },
-        { name: 'Programación',     tags: ['Python', 'SQL', 'C++', 'Shell Scripting', 'ROS2', 'JavaScript'],                         level: 75 },
-        { name: 'IA & Data',        tags: ['Machine Learning', 'TensorFlow', 'OpenCV', 'scikit-learn', 'LLMs', 'NLP'],               level: 75 },
-        { name: 'Herramientas IT',  tags: ['Jira', 'GLPI', 'TeamViewer', 'AnyDesk', 'Zabbix'],                                      level: 85 },
-        { name: 'Desarrollo Web',   tags: ['Astro', 'Tailwind CSS', 'HTML', 'Git', 'GitHub Actions'],                               level: 70 },
+      title: 'Sobre mí',
+      paragraphs: [
+        'Empecé en Ecuador desplegando y manteniendo redes para clientes residenciales y empresariales, y después pasé al soporte IT. Ahí aprendí a resolver problemas reales con usuarios esperando la solución, y sigo trabajando así.',
+        'Tras cursar asignaturas de Data Science en la Universidad Eötvös Loránd (Budapest), me trasladé a Madrid para el Máster en Sistemas Interactivos Inteligentes de la UAM. Me interesa el punto donde la IA se encuentra con las personas: modelado de usuario, sistemas adaptativos, accesibilidad y LLMs aplicados a la educación, un hilo que empezó en mi Trabajo Fin de Grado y continúa en mi TFM.',
+        'Hoy combino el máster con mis prácticas como AI Developer en HVR Energy, una empresa de estaciones de repostaje de hidrógeno. Busco un equipo técnico exigente donde aportar desde el primer día y seguir aprendiendo, sin perder el contacto con la investigación.',
+      ],
+      stats: [
+        { value: '3+', label: 'años de experiencia en IT' },
+        { value: '3', label: 'países: Ecuador, Hungría y España' },
+        { value: '60+', label: 'pruebas escritas en mi último proyecto' },
       ],
     },
 
-    // ── Experience ──────────────────────────────────────────
+    projects: {
+      title: 'Proyectos',
+      intro: 'Una selección de lo que he construido, con mi papel concreto en cada proyecto.',
+      featuredLabel: 'Destacados',
+      otherLabel: 'Otros proyectos',
+      contribution: 'Mi aportación',
+      results: 'Resultados',
+      code: 'Código',
+      demo: 'Demo',
+      featured: [
+        {
+          name: 'RDS · Cita previa médica automatizada',
+          context: 'Máster UAM · Equipo de 3 · 2026',
+          summary:
+            'Prototipo que reduce la petición de una cita médica a un único formulario: verifica el seguro, busca hueco en los hospitales y confirma la cita. Funciona en local, con datos ficticios, en tres idiomas (es, en, zh) y solo con la biblioteca estándar de Python.',
+          role: 'Responsable de 2 de los 4 dominios del sistema: verificación de seguros, y accesibilidad y móvil.',
+          bullets: [
+            'Implementé las reglas de seguros (periodo de carencia y autorización previa por especialidad con caducidad) sin modificar el contrato común entre dominios, con 23 pruebas propias.',
+            'Llevé la interfaz a WCAG 2.1 AA: panel de accesibilidad propio (tamaño de texto, tema, contraste alto ≥ 7:1 y menos animaciones), errores por campo y revisión antes de reservar, con 39 pruebas de accesibilidad.',
+            'Añadí la exportación de la cita al calendario (.ics generado en el navegador, sin datos personales) y su impresión.',
+          ],
+          metrics: [
+            { value: '215', label: 'pruebas automatizadas (60+ mías)' },
+            { value: 'AA', label: 'WCAG 2.1' },
+            { value: '0', label: 'dependencias externas' },
+          ],
+          stack: ['Python', 'SQLite', 'JavaScript', 'HTML/CSS', 'unittest', 'GitHub Actions'],
+          image: {
+            src: '/projects/rds-cita-previa.webp',
+            alt: 'Pantalla de cita confirmada en RDS, con el código de confirmación, la fecha, el centro y la especialidad.',
+            width: 960,
+            height: 696,
+          },
+          note: 'Repositorio privado del equipo',
+        },
+        {
+          name: 'Adaptech · Tutor inteligente adaptativo',
+          context: 'Máster UAM · Sistemas Adaptativos y Modelado de Usuarios',
+          summary:
+            'Tutor inteligente para aprender Python que infiere rasgos del estudiante a partir de cómo escribe y ejecuta código, sin interrumpirle con cuestionarios, y adapta los retos y la ayuda en tiempo real.',
+          bullets: [
+            'Registra en segundo plano los eventos del editor (ediciones, ejecuciones, pausas y pistas pedidas) y calcula 4 rasgos del modelo Alternative Five de Zuckerman.',
+            'Clasifica al estudiante en 7 perfiles (bloqueado, ansioso, explorador, perfeccionista…) y ajusta la dificultad y el tipo de reto.',
+            'Genera respuestas pedagógicas adaptadas a cada perfil con la API de Gemini.',
+          ],
+          metrics: [
+            { value: '4', label: 'rasgos inferidos' },
+            { value: '7', label: 'perfiles de estudiante' },
+            { value: '12', label: 'retos en 3 niveles' },
+          ],
+          stack: ['JavaScript', 'Monaco Editor', 'Skulpt', 'Gemini API'],
+          code: 'https://github.com/davidpill47/AdapTech',
+        },
+        {
+          name: 'Predicción de demanda de bicicletas en Seúl',
+          context: 'Máster UAM · Aprendizaje automático',
+          summary:
+            'Modelo que predice la demanda horaria de bicicletas compartidas en Seúl a partir de variables meteorológicas, horarias y de calendario.',
+          bullets: [
+            'El análisis exploratorio mostró que la temperatura (r = 0,54) y la hora del día (r = 0,41) influyen claramente en la demanda.',
+            'Comparé Ridge, MLP (individual y en ensemble) y SVR con validación cruzada y búsqueda de hiperparámetros (GridSearchCV).',
+            'El SVR fue el mejor modelo (R² = 0,82 en test) frente al 0,54 de Ridge: la relación con la demanda es claramente no lineal.',
+          ],
+          metrics: [
+            { value: '0,82', label: 'R² en test con SVR' },
+            { value: '0,54', label: 'R² con el modelo lineal' },
+          ],
+          stack: ['Python', 'scikit-learn', 'pandas', 'seaborn'],
+          code: 'https://github.com/davidpill47/seoul-bike-sharing-prediction',
+        },
+      ],
+      other: [
+        {
+          name: 'Robot cuadrúpedo con ROS2',
+          context: 'Máster UAM · Proyecto en equipo',
+          desc: 'Software para un robot perro real con arquitectura multinodo en ROS2: visión con OpenCV, evasión de obstáculos, control por mando y telemetría de batería, contenerizado con Docker en una Raspberry Pi. Mi parte: los nodos del sensor de ultrasonidos y de evasión de obstáculos, su integración con las acciones de movimiento del robot y los avisos sonoros durante las maniobras.',
+          stack: ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi'],
+          note: 'Repositorio privado del equipo',
+        },
+        {
+          name: 'RoundTable · Decisiones en grupo',
+          context: 'Máster UAM · Proyecto en equipo',
+          desc: 'Aplicación web progresiva para decidir en grupo en tiempo real: crear una mesa, invitar participantes, proponer opciones y votar. Me encargué de la fase de votación y de la visualización de resultados, y colaboré en el resto de la aplicación.',
+          stack: ['Nuxt 4', 'Vue 3', 'Vuetify', 'Pinia', 'Firebase'],
+          code: 'https://github.com/acevezl/roundtable-app',
+        },
+        {
+          name: 'Clasificación de género con CNN',
+          context: 'Máster UAM · Deep learning',
+          desc: 'Clasificación de imágenes faciales del dataset LFW: comparé una CNN diseñada desde cero con un enfoque de transfer learning, evaluando exactitud, F1 y curvas ROC.',
+          stack: ['Keras', 'TensorFlow', 'scikit-learn'],
+          code: 'https://github.com/davidpill47/cnn-face-gender-classification',
+        },
+        {
+          name: 'Análisis de un dataset de automóviles',
+          context: 'Grado UTPL',
+          desc: 'Limpieza, imputación de valores faltantes y normalización de datos, y comparación de clasificadores: el mejor alcanzó un 73 % de exactitud en test.',
+          stack: ['pandas', 'scikit-learn', 'matplotlib'],
+          code: 'https://github.com/davidpill47/Automovile-Proyect',
+        },
+      ],
+    },
+
+    research: {
+      title: 'Investigación',
+      intro:
+        'Mi línea de trabajo académico es la IA aplicada a la educación: cómo generar, adaptar y evaluar contenido de aprendizaje de forma automática.',
+      interestsLabel: 'Intereses',
+      interests: ['IA en educación', 'LLMs', 'Modelado de usuario', 'Sistemas adaptativos', 'Accesibilidad', 'Interacción persona-ordenador'],
+      items: [
+        {
+          kind: 'Trabajo Fin de Máster',
+          title: 'eduPy · Asistente con LLMs para crear ejercicios de programación',
+          where: 'Escuela Politécnica Superior · UAM',
+          period: 'En curso',
+          desc: 'Asistente en Python que, con la API de OpenAI, genera enunciados, distractores y retroalimentación de ejercicios de programación a partir de lenguaje natural. Forma parte de la línea de investigación Wodel-EDU de la EPS-UAM, basada en ingeniería dirigida por modelos y mutación.',
+          tags: ['Python', 'API de OpenAI', 'LLMs', 'Wodel-EDU'],
+        },
+        {
+          kind: 'Trabajo Fin de Grado',
+          title: 'Herramientas de IA para la educación K-12',
+          where: 'UTPL · Ecuador',
+          period: '2023',
+          desc: 'Evalué tres herramientas que acercan el aprendizaje automático a la educación primaria y secundaria: PictoBlox, Machine Learning for Kids y LearningML.',
+          tags: ['IA en educación', 'Aprendizaje automático'],
+        },
+      ],
+    },
+
     experience: {
       title: 'Experiencia',
       jobs: [
         {
-          role:     'Técnico de Soporte IT',
-          company:  'Coopmego',
-          period:   'Ene 2024 – Jul 2024',
-          location: 'Ecuador',
+          role: 'AI Developer (prácticas)',
+          company: 'HVR Energy',
+          period: 'Nov 2026 – actualidad',
+          location: 'Alcobendas, Madrid',
           bullets: [
-            'Resolví incidencias de hardware y software para +80 usuarios internos, mejorando la trazabilidad con flujos de ticketing en GLPI y Jira.',
-            'Coordiné con equipos de desarrollo el despliegue de actualizaciones críticas, garantizando continuidad de servicio.',
-            'Implementé flujos de soporte remoto (TeamViewer, AnyDesk) que redujeron los tiempos de resolución de incidencias.',
+            'Desarrollé un modelo predictivo en Python (regresión lineal) que estima cuándo deben sustituirse componentes de las estaciones de repostaje de hidrógeno, como las válvulas, a partir del uso, la temperatura y el clima, como base para el mantenimiento predictivo.',
+            'Analizo datos y tendencias de operación con Python y SQL sobre bases de datos PostgreSQL.',
+            'Construí un dashboard de monitorización en Grafana conectado a PostgreSQL, con extracción de datos y alertas automáticas.',
+            'Automatizo procesos internos con Python, n8n, Make y Power Automate.',
           ],
         },
         {
-          role:     'Prácticas IT — Bases de Datos y Software',
-          company:  'UTPL',
-          period:   'Oct 2022 – Abr 2023',
-          location: 'Ecuador',
+          role: 'Técnico de Soporte IT (N1/N2)',
+          company: 'Coopmego',
+          period: 'Ene 2024 – Jul 2024',
+          location: 'Loja, Ecuador',
           bullets: [
-            'Mantuve y optimicé bases de datos institucionales, asegurando integridad y disponibilidad de datos críticos.',
-            'Mejoré procesos de software interno reduciendo fricciones operativas del equipo de administración.',
+            'Resolví incidencias de hardware y software para más de 80 usuarios internos y mejoré la trazabilidad con flujos de tickets en GLPI y Jira.',
+            'Coordiné con el equipo de desarrollo el despliegue de actualizaciones críticas sin interrumpir el servicio.',
+            'Implanté el soporte remoto con TeamViewer y AnyDesk, lo que redujo los tiempos de resolución.',
+            'Desarrollé un script en Python para analizar el consumo de internet de los cajeros automáticos y verificar cada factura del proveedor antes de pagarla; así detecté un cobro incorrecto, que el proveedor corrigió.',
           ],
         },
         {
-          role:     'Técnico de Mantenimiento de Redes',
-          company:  'Telydata Telecomunicaciones',
-          period:   'Oct 2019 – Dic 2022',
-          location: 'Ecuador',
+          role: 'Prácticas IT · Bases de datos y software',
+          company: 'UTPL',
+          period: 'Oct 2022 – Abr 2023',
+          location: 'Loja, Ecuador',
           bullets: [
-            'Desplegué infraestructura de red para clientes residenciales y empresariales (routers, switches, cableado estructurado).',
-            'Diagnóstico y resolución de fallos de conectividad en campo y de forma remota, optimizando tiempos de inactividad.',
-            'Monitoreo continuo de red para anticipar riesgos y mantener cumplimiento normativo.',
+            'Mantuve y optimicé bases de datos institucionales, garantizando la integridad y la disponibilidad de datos críticos.',
+            'Mejoré procesos del software interno y reduje fricciones operativas del equipo de administración.',
+          ],
+        },
+        {
+          role: 'Técnico de Mantenimiento de Redes',
+          company: 'Telydata Telecomunicaciones',
+          period: 'Oct 2019 – Dic 2022',
+          location: 'Loja, Ecuador',
+          bullets: [
+            'Desplegué infraestructura de red para clientes residenciales y empresariales: routers, switches y cableado estructurado.',
+            'Diagnostiqué y resolví fallos de conectividad en campo y en remoto, reduciendo el tiempo de inactividad.',
+            'Monitoricé la red de forma continua para anticipar incidencias y cumplir la normativa del sector.',
           ],
         },
       ],
     },
 
-    // ── Projects ────────────────────────────────────────────
-    projects: {
-      title: 'Proyectos',
-      items: [
+    skills: {
+      title: 'Habilidades',
+      intro: 'Agrupadas por área y ligadas al trabajo donde las he usado.',
+      usedIn: 'Dónde',
+      groups: [
         {
-          name:     'eduPy — Generación Automática de Ejercicios Python',
-          origin:   'Investigación UAM',
-          desc:     'Investigación activa en la UAM: extensión de Wodel-EDU que usa LLMs y mutación de modelos para generar y evaluar automáticamente ejercicios de programación en Python. Trabajo en colaboración con profesores de la UAM con proyección a publicación científica — donde la IA deja de ser una herramienta y se convierte en colaboradora del proceso educativo.',
-          tags:     ['Python', 'MDE', 'LLMs', 'Educación', 'Wodel-EDU'],
-          github:   'https://github.com/davidpill47',
+          name: 'IA y machine learning',
+          items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Modelos predictivos', 'APIs de LLMs (OpenAI, Gemini)'],
+          evidence: 'HVR Energy (mantenimiento predictivo), TFM, Adaptech, predicción en Seúl, CNN',
         },
         {
-          name:     'Adaptech — Sistema Adaptativo de Tutoría',
-          origin:   'Máster UAM',
-          desc:     'Sistema inteligente de tutoría adaptativa que modela el perfil del estudiante en tiempo real y personaliza el contenido educativo en consecuencia. Combina técnicas de User Modelling con lógica de adaptación — el tipo de sistema que marca la diferencia en EdTech.',
-          tags:     ['Python', 'IA', 'Sistemas Adaptativos', 'Machine Learning'],
-          github:   'https://github.com/davidpill47/AdapTech',
+          name: 'Datos y automatización',
+          items: ['pandas', 'SQL / PostgreSQL', 'Grafana', 'Power BI', 'Excel avanzado', 'n8n', 'Make', 'Power Automate', 'APIs REST'],
+          evidence: 'HVR Energy, análisis de facturas en Coopmego',
         },
         {
-          name:     'CNN Face Gender Classification',
-          origin:   'Máster UAM',
-          desc:     'Exploración de Deep Learning aplicado a visión por computadora: diseñé y entrené una CNN desde cero sobre el dataset LFW y la comparé con Transfer Learning. Análisis riguroso con métricas de precisión, F1 y curvas ROC para validar decisiones de arquitectura.',
-          tags:     ['Keras', 'TensorFlow', 'scikit-learn', 'Python', 'CNN'],
-          github:   'https://github.com/davidpill47/cnn-face-gender-classification',
+          name: 'Ingeniería de software',
+          items: ['Python', 'JavaScript', 'C++', 'Git', 'Docker', 'Pruebas automatizadas', 'CI con GitHub Actions', 'Agile / Scrum'],
+          evidence: 'RDS (215 pruebas e integración continua), Adaptech',
         },
         {
-          name:     'Seoul Bike Sharing Demand Prediction',
-          origin:   'Máster UAM',
-          desc:     'Predije la demanda horaria de bicicletas en Seúl integrando variables climáticas, temporales y de calendario. Evalué y comparé Ridge Regression, MLP y SVR con validación cruzada y GridSearchCV — demostrando cómo los datos correctos transforman un problema complejo en un modelo accionable.',
-          tags:     ['scikit-learn', 'pandas', 'seaborn', 'Python', 'ML'],
-          github:   'https://github.com/davidpill47/seoul-bike-sharing-prediction',
+          name: 'Web y accesibilidad',
+          items: ['HTML y CSS', 'Astro', 'Nuxt / Vue', 'Firebase', 'WCAG 2.1 AA', 'PWA'],
+          evidence: 'RDS, RoundTable, este portfolio',
         },
         {
-          name:     'ROS2 Robot Dog — Full Software Stack',
-          origin:   'Máster UAM',
-          desc:     'Stack de software completo para un robot perro físico real. Arquitectura multi-nodo ROS2 con visión en tiempo real (OpenCV), evasión autónoma de obstáculos, control por gamepad y telemetría de batería. Contenerizado con Docker y desplegado en Raspberry Pi — un sistema embebido de principio a fin.',
-          tags:     ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi', 'GPIO'],
-          github:   'https://github.com/DanielAlonsoPardo/robo-lad',
+          name: 'Robótica y sistemas embebidos',
+          items: ['ROS2', 'Docker', 'Raspberry Pi', 'GPIO', 'Sensores de ultrasonidos', 'Visión por computador'],
+          evidence: 'Robot cuadrúpedo con ROS2 (evasión de obstáculos)',
         },
         {
-          name:     'RoundTable — Toma de Decisiones en Grupo',
-          origin:   'Máster UAM',
-          desc:     'Plataforma web colaborativa en tiempo real para toma de decisiones en grupo. Diseñada con foco en interacción persona-ordenador y experiencia de usuario — porque la mejor tecnología es la que la gente realmente quiere usar.',
-          tags:     ['JavaScript', 'Web', 'Tiempo real', 'UX'],
-          github:   'https://github.com/acevezl/roundtable-app',
-        },
-        {
-          name:     'Automobile Dataset Analysis',
-          origin:   'Universidad UTPL',
-          desc:     'Análisis exploratorio y preprocesamiento de un dataset de automóviles. Limpieza de datos, imputación de valores faltantes, normalización y clasificación con modelos de Machine Learning.',
-          tags:     ['pandas', 'scikit-learn', 'matplotlib', 'Python'],
-          github:   'https://github.com/davidpill47/Automovile-Proyect',
+          name: 'Infraestructura y soporte IT',
+          items: ['Linux', 'Windows Server', 'Cisco', 'TCP/IP', 'LAN/WAN', 'VPN', 'Virtualización', 'Zabbix', 'ITIL', 'Jira', 'GLPI'],
+          evidence: 'Telydata, Coopmego',
         },
       ],
     },
 
-    // ── Education ───────────────────────────────────────────
     education: {
-      title: 'Educación & Certificaciones',
+      title: 'Formación',
+      degreesLabel: 'Estudios',
+      certsLabel: 'Certificaciones',
       degrees: [
         {
-          degree:  'Máster en Sistemas Interactivos Inteligentes',
-          school:  'Universidad Autónoma de Madrid',
-          period:  'Sep 2025 – Presente',
-          note:    'Beca de Excelencia Académica',
+          degree: 'Máster en Sistemas Interactivos Inteligentes',
+          school: 'Universidad Autónoma de Madrid (UAM)',
+          period: 'Sep 2025 – Jul 2027 (previsto)',
+          notes: ['Beca de Excelencia', 'Matrícula de Honor en Interacción Persona-Ordenador'],
+          detail: 'TFM sobre generación automática de ejercicios de programación con LLMs.',
         },
         {
-          degree:  'Movilidad Internacional — Ciencias de la Computación',
-          school:  'Eötvös Loránd University, Budapest',
-          period:  'Ago 2024 – May 2025',
-          note:    'Data Science · Programa en inglés',
+          degree: 'Movilidad internacional · Asignaturas del Máster en Data Science',
+          school: 'Eötvös Loránd University (ELTE), Budapest',
+          period: 'Sep 2024 – Feb 2025',
+          detail: 'Docencia en inglés.',
         },
         {
-          degree:  'Ingeniería en Ciencias de la Computación',
-          school:  'Universidad Técnica Particular de Loja (UTPL)',
-          period:  '2018 – 2023',
-          note:    '',
+          degree: 'Ingeniería en Ciencias de la Computación',
+          school: 'Universidad Técnica Particular de Loja (UTPL), Ecuador',
+          period: '2018 – 2023',
+          detail: 'TFG sobre herramientas de IA para la educación K-12.',
         },
       ],
       certs: [
-        { name: 'ITIL Foundation',                      issuer: 'Integrate 45',            year: '2024' },
-        { name: 'Cisco — Switching, Routing & Wireless', issuer: 'Cisco Networking Academy', year: '2022' },
-        { name: 'Microsoft 365 Fundamentals',            issuer: 'Microsoft',               year: 'En progreso' },
-        { name: 'Project Management & Agile',            issuer: 'Santander Open Academy',  year: '2024' },
+        { name: 'ITIL Foundation', issuer: 'Integrate 45', year: '2024' },
+        { name: 'CCNA: Switching, Routing & Wireless Essentials', issuer: 'Cisco Networking Academy', year: '2022' },
+        { name: 'Project Management & Agile', issuer: 'Santander Open Academy', year: '2024' },
       ],
     },
 
-    // ── Community ───────────────────────────────────────────
-    community: {
-      title:   'Comunidad',
-      org:     'GDG on Campus UAM',
-      role:    'Miembro activo',
-      since:   'Desde marzo 2026',
-      desc:    'El GDG on Campus UAM es donde la curiosidad técnica se convierte en comunidad. Participo en charlas, workshops y eventos donde compartimos lo que estamos construyendo, aprendiendo y rompiendo — con tecnologías Google y más allá.',
-      link:    'https://gdguam.es',
+    contact: {
+      title: 'Hablemos',
+      subtitle:
+        'Estoy abierto a empleo y colaboraciones en IA, datos y desarrollo de software. Disponibilidad: media jornada (hasta 30 h/semana) hasta terminar el máster y jornada completa desde julio de 2027. Escríbeme por email o desde el formulario.',
+      email: EMAIL,
+      linkedin: 'linkedin.com/in/dapillco47',
+      github: 'github.com/davidpill47',
+      formName: 'Nombre',
+      formEmail: 'Email',
+      formMessage: 'Mensaje',
+      formSend: 'Enviar mensaje',
+      formSending: 'Enviando…',
+      formOk: 'Mensaje enviado. Te responderé lo antes posible.',
+      formError: `No se ha podido enviar. Inténtalo de nuevo o escríbeme a ${EMAIL}.`,
     },
 
-    // ── Contact ─────────────────────────────────────────────
-    contact: {
-      title:       'Hablemos',
-      subtitle:    'Estoy buscando mi próximo reto — prácticas, proyectos o colaboraciones donde la IA, los datos o los sistemas tengan algo interesante que resolver. Escríbeme.',
-      email:       'contact.davidpill@gmail.com',
-      linkedin:    'linkedin.com/in/dapillco47',
-      github:      'github.com/davidpill47',
-      formName:    'Nombre',
-      formEmail:   'Email',
-      formMessage: 'Mensaje',
-      formSend:    'Enviar mensaje',
-    },
+    footer: { built: 'Hecho con Astro', source: 'Código fuente' },
+    notFound: { title: 'Página no encontrada', text: 'La dirección que buscas no existe o ha cambiado.', back: 'Volver al inicio' },
   },
 
-  // ────────────────────────────────────────────────────────────
+  // ──────────────────────────────────────────────────────────
   // ENGLISH
-  // ────────────────────────────────────────────────────────────
+  // ──────────────────────────────────────────────────────────
   en: {
+    meta: {
+      title: 'David Pillco · Computer Science Engineer · Applied AI & Interactive Systems',
+      description:
+        'Portfolio of David Pillco, a computer science engineer based in Madrid. MSc in Intelligent Interactive Systems (UAM). Projects in applied AI, adaptive systems, accessibility and software development.',
+      locale: 'en_US',
+    },
+    a11y: {
+      skip: 'Skip to content',
+      menu: 'Open or close the menu',
+      theme: 'Switch between light and dark theme',
+      langSwitch: 'Leer esta página en español',
+      external: '(opens in a new tab)',
+    },
     nav: {
-      about:       'About',
-      skills:      'Skills',
-      experience:  'Experience',
-      projects:    'Projects',
-      education:   'Education',
-      community:   'Community',
-      contact:     'Contact',
+      about: 'About',
+      projects: 'Projects',
+      research: 'Research',
+      experience: 'Experience',
+      skills: 'Skills',
+      education: 'Education',
+      contact: 'Contact',
     },
 
     hero: {
-      greeting:    "Hi, I'm",
-      name:        'David Pillco',
-      title:       'Computer Science Engineer | AI, Systems & Software Development',
-      bio:         "Computer Science Engineer with an international track — Ecuador, Budapest, Madrid. Currently researching AI applied to education at UAM (excellence scholarship), contributing to scientific research projects and building systems that actually learn. Member of GDG on Campus UAM. I do best where technical curiosity meets real teamwork — and that's exactly where I want to be.",
-      btnContact:  'Contact me',
-      btnCV:       'Download CV',
-      location:    'Madrid, Spain',
-      badge1:      'IT Engineer',
-      badge2:      'GDG on Campus UAM',
+      status: 'Open to new opportunities',
+      greeting: "Hi, I'm",
+      name: 'David Pillco',
+      role: 'Computer Science Engineer · Applied AI & Interactive Systems',
+      pitch:
+        "I apply AI to real problems. I'm an AI Developer intern at HVR Energy, building predictive-maintenance models and monitoring dashboards, and I'm studying the MSc in Intelligent Interactive Systems at UAM on an excellence scholarship, focused on intelligent tutors, LLMs and accessibility. Before that, 3+ years in networking and IT support.",
+      badges: ['Madrid, Spain', 'Excellence Scholarship · UAM', 'Native Spanish · English B2'],
+      btnProjects: 'View projects',
+      btnCV: 'Download CV',
+      btnContact: 'Get in touch',
+      cvHref: '/cv-david-pillco-en.pdf',
+      cvFile: 'CV_David_Pillco_Yaruqui_EN.pdf',
     },
 
     about: {
       title: 'About me',
-      body:  "From network infrastructure in Ecuador to intelligent systems in Madrid — with a Data Science stop in Budapest along the way. I don't just study AI: I apply it. I research automatic exercise generation with LLMs, build robots with ROS2 and model user behavior with adaptive systems. Grounded in IT infrastructure and software development, I can contribute from day one in demanding technical environments.",
-      stat1: { value: '3+', label: 'years of experience' },
-      stat2: { value: '3',  label: 'countries' },
-      stat3: { value: '4',  label: 'certifications' },
-      stat4: { value: 'B2',     label: 'English' },
-      stat5: { value: 'Native', label: 'Spanish' },
+      paragraphs: [
+        'I started in Ecuador, deploying and maintaining networks for residential and business clients, and then moved into IT support. That is where I learned to solve real problems while real users were waiting for the fix, and I still work that way.',
+        "After taking Data Science courses at Eötvös Loránd University in Budapest, I moved to Madrid for the MSc in Intelligent Interactive Systems at UAM. I'm most interested in where AI meets people: user modelling, adaptive systems, accessibility and LLMs for education. That thread started with my bachelor's thesis and continues in my master's thesis.",
+        "Today I combine the master's with an internship as an AI Developer at HVR Energy, a company that runs hydrogen refueling stations. I'm looking for a demanding engineering team where I can contribute from day one and keep learning, while staying close to research.",
+      ],
+      stats: [
+        { value: '3+', label: 'years of IT experience' },
+        { value: '3', label: 'countries: Ecuador, Hungary and Spain' },
+        { value: '60+', label: 'tests written in my latest project' },
+      ],
     },
 
-    skills: {
-      title: 'Skills',
-      categories: [
-        { name: 'Systems & OS',   tags: ['Windows Server', 'Linux', 'macOS', 'Virtualization'],                                   level: 90 },
-        { name: 'Networking',     tags: ['Cisco', 'TCP/IP', 'LAN/WAN', 'VPN', 'RDP'],                                            level: 80 },
-        { name: 'Programming',    tags: ['Python', 'SQL', 'C++', 'Shell Scripting', 'ROS2', 'JavaScript'],                        level: 75 },
-        { name: 'AI & Data',      tags: ['Machine Learning', 'TensorFlow', 'OpenCV', 'scikit-learn', 'LLMs', 'NLP'],              level: 75 },
-        { name: 'IT Tools',       tags: ['Jira', 'GLPI', 'TeamViewer', 'AnyDesk', 'Zabbix'],                                     level: 85 },
-        { name: 'Web Dev',        tags: ['Astro', 'Tailwind CSS', 'HTML', 'Git', 'GitHub Actions'],                              level: 70 },
+    projects: {
+      title: 'Projects',
+      intro: "A selection of what I've built, with my specific role in each one.",
+      featuredLabel: 'Featured',
+      otherLabel: 'More projects',
+      contribution: 'My contribution',
+      results: 'Results',
+      code: 'Code',
+      demo: 'Demo',
+      featured: [
+        {
+          name: 'RDS · Automated Medical Appointment Booking',
+          context: "UAM Master's · Team of 3 · 2026",
+          summary:
+            'A prototype that turns booking a medical appointment into a single form: it verifies the insurance policy, finds a free slot across hospitals and confirms the appointment. It runs locally on fictional data, in three languages (es, en, zh), using only the Python standard library.',
+          role: 'Owner of 2 of the 4 system domains: insurance verification, and accessibility & mobile.',
+          bullets: [
+            'Implemented the insurance rules (waiting periods and per-specialty prior authorization with expiry) without changing the shared contract between domains, backed by 23 tests of my own.',
+            'Brought the interface to WCAG 2.1 AA: a custom accessibility panel (text size, theme, high contrast ≥ 7:1 and reduced motion), per-field errors and a review step before booking, with 39 accessibility tests.',
+            'Added calendar export (an .ics file generated in the browser, with no personal data) and printing for confirmed appointments.',
+          ],
+          metrics: [
+            { value: '215', label: 'automated tests (60+ mine)' },
+            { value: 'AA', label: 'WCAG 2.1' },
+            { value: '0', label: 'external dependencies' },
+          ],
+          stack: ['Python', 'SQLite', 'JavaScript', 'HTML/CSS', 'unittest', 'GitHub Actions'],
+          image: {
+            src: '/projects/rds-cita-previa.webp',
+            alt: 'Confirmed-appointment screen in RDS, showing the confirmation code, date, hospital and specialty.',
+            width: 960,
+            height: 696,
+          },
+          note: 'Private team repository',
+        },
+        {
+          name: 'Adaptech · Adaptive Intelligent Tutor',
+          context: "UAM Master's · Adaptive Systems & User Modelling",
+          summary:
+            'An intelligent tutor for learning Python that infers student traits from how they write and run code, without interrupting them with questionnaires, and adapts challenges and support in real time.',
+          bullets: [
+            "Silently logs editor events (edits, runs, pauses and hint requests) and computes 4 traits from Zuckerman's Alternative Five model.",
+            'Classifies the student into 7 profiles (stuck, anxious, explorer, perfectionist…) and adjusts difficulty and challenge type.',
+            'Generates profile-specific pedagogical feedback with the Gemini API.',
+          ],
+          metrics: [
+            { value: '4', label: 'inferred traits' },
+            { value: '7', label: 'student profiles' },
+            { value: '12', label: 'challenges across 3 levels' },
+          ],
+          stack: ['JavaScript', 'Monaco Editor', 'Skulpt', 'Gemini API'],
+          code: 'https://github.com/davidpill47/AdapTech',
+        },
+        {
+          name: 'Seoul Bike-Sharing Demand Prediction',
+          context: "UAM Master's · Machine Learning",
+          summary:
+            'A model that predicts hourly bike-sharing demand in Seoul from weather, time-of-day and calendar features.',
+          bullets: [
+            'Exploratory analysis showed that temperature (r = 0.54) and hour of day (r = 0.41) clearly drive demand.',
+            'Compared Ridge, MLP (single and ensemble) and SVR using cross-validation and hyperparameter search (GridSearchCV).',
+            'SVR was the best model (R² = 0.82 on test) versus 0.54 for Ridge, showing that the relationship is clearly non-linear.',
+          ],
+          metrics: [
+            { value: '0.82', label: 'test R² with SVR' },
+            { value: '0.54', label: 'test R² with the linear model' },
+          ],
+          stack: ['Python', 'scikit-learn', 'pandas', 'seaborn'],
+          code: 'https://github.com/davidpill47/seoul-bike-sharing-prediction',
+        },
+      ],
+      other: [
+        {
+          name: 'ROS2 Quadruped Robot',
+          context: "UAM Master's · Team project",
+          desc: "Software for a real robot dog built as a multi-node ROS2 architecture: OpenCV vision, obstacle avoidance, gamepad control and battery telemetry, containerized with Docker on a Raspberry Pi. My part: the ultrasonic-sensor and obstacle-avoidance nodes, their integration with the robot's movement actions, and audio cues during avoidance maneuvers.",
+          stack: ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi'],
+          note: 'Private team repository',
+        },
+        {
+          name: 'RoundTable · Group Decision-Making',
+          context: "UAM Master's · Team project",
+          desc: 'A progressive web app for making group decisions in real time: create a table, invite participants, propose options and vote. I owned the voting phase and the results view, and contributed across the rest of the app.',
+          stack: ['Nuxt 4', 'Vue 3', 'Vuetify', 'Pinia', 'Firebase'],
+          code: 'https://github.com/acevezl/roundtable-app',
+        },
+        {
+          name: 'Face Gender Classification with CNNs',
+          context: "UAM Master's · Deep Learning",
+          desc: 'Gender classification on the LFW face dataset: compared a CNN designed from scratch with a transfer-learning approach, evaluated with accuracy, F1 and ROC curves.',
+          stack: ['Keras', 'TensorFlow', 'scikit-learn'],
+          code: 'https://github.com/davidpill47/cnn-face-gender-classification',
+        },
+        {
+          name: 'Automobile Dataset Analysis',
+          context: 'BSc · UTPL',
+          desc: 'Data cleaning, missing-value imputation and normalization, followed by a comparison of classifiers; the best one reached 73% test accuracy.',
+          stack: ['pandas', 'scikit-learn', 'matplotlib'],
+          code: 'https://github.com/davidpill47/Automovile-Proyect',
+        },
+      ],
+    },
+
+    research: {
+      title: 'Research',
+      intro:
+        'My academic focus is AI for education: how to generate, adapt and assess learning content automatically.',
+      interestsLabel: 'Interests',
+      interests: ['AI in education', 'LLMs', 'User modelling', 'Adaptive systems', 'Accessibility', 'Human-computer interaction'],
+      items: [
+        {
+          kind: "Master's thesis",
+          title: 'eduPy · LLM assistant for creating programming exercises',
+          where: 'Escuela Politécnica Superior · UAM',
+          period: 'In progress',
+          desc: "A Python assistant that uses the OpenAI API to generate problem statements, distractors and feedback for programming exercises from natural-language input. It is part of the Wodel-EDU research line at UAM's Escuela Politécnica Superior, which builds on model-driven engineering and mutation.",
+          tags: ['Python', 'OpenAI API', 'LLMs', 'Wodel-EDU'],
+        },
+        {
+          kind: "Bachelor's thesis",
+          title: 'AI tools for K-12 education',
+          where: 'UTPL · Ecuador',
+          period: '2023',
+          desc: 'Evaluated three tools that bring machine learning into primary and secondary education: PictoBlox, Machine Learning for Kids and LearningML.',
+          tags: ['AI in education', 'Machine learning'],
+        },
       ],
     },
 
@@ -252,144 +620,140 @@ export const ui = {
       title: 'Experience',
       jobs: [
         {
-          role:     'Technical Support Engineer',
-          company:  'Coopmego',
-          period:   'Jan 2024 – Jul 2024',
-          location: 'Ecuador',
+          role: 'AI Developer (Intern)',
+          company: 'HVR Energy',
+          period: 'Nov 2026 – present',
+          location: 'Alcobendas, Madrid',
           bullets: [
-            'Resolved hardware and software incidents for 80+ internal users, improving traceability through structured ticketing flows in GLPI and Jira.',
-            'Coordinated with development teams on critical software update deployments, ensuring service continuity.',
-            'Implemented remote support workflows (TeamViewer, AnyDesk) that reduced incident resolution times.',
+            'Built a predictive model in Python (linear regression) that estimates when hydrogen refueling station components, such as valves, need replacing based on usage, temperature and weather, as the basis for predictive maintenance.',
+            'Analyze operational data and trends with Python and SQL on PostgreSQL databases.',
+            'Built a Grafana monitoring dashboard connected to PostgreSQL, with data extraction and automated alerts.',
+            'Automate internal processes with Python, n8n, Make and Power Automate.',
           ],
         },
         {
-          role:     'IT Intern — Database & Software Support',
-          company:  'UTPL',
-          period:   'Oct 2022 – Apr 2023',
-          location: 'Ecuador',
+          role: 'IT Support Technician (L1/L2)',
+          company: 'Coopmego',
+          period: 'Jan 2024 – Jul 2024',
+          location: 'Loja, Ecuador',
           bullets: [
-            'Maintained and optimized institutional databases, ensuring integrity and availability of critical data.',
+            'Resolved hardware and software incidents for 80+ internal users and improved traceability with ticketing workflows in GLPI and Jira.',
+            'Coordinated critical update rollouts with the development team without service interruptions.',
+            'Introduced remote support with TeamViewer and AnyDesk, which reduced resolution times.',
+            'Wrote a Python script to analyze ATM internet usage and check each provider invoice before payment, which uncovered an incorrect charge that the provider then corrected.',
+          ],
+        },
+        {
+          role: 'IT Intern · Databases & Software',
+          company: 'UTPL',
+          period: 'Oct 2022 – Apr 2023',
+          location: 'Loja, Ecuador',
+          bullets: [
+            'Maintained and optimized institutional databases, ensuring the integrity and availability of critical data.',
             'Improved internal software processes, reducing operational friction for the administration team.',
           ],
         },
         {
-          role:     'Network Maintenance Technician',
-          company:  'Telydata Telecommunications',
-          period:   'Oct 2019 – Dec 2022',
-          location: 'Ecuador',
+          role: 'Network Maintenance Technician',
+          company: 'Telydata Telecomunicaciones',
+          period: 'Oct 2019 – Dec 2022',
+          location: 'Loja, Ecuador',
           bullets: [
-            'Deployed network infrastructure for residential and enterprise clients (routers, switches, structured cabling).',
-            'Diagnosed and resolved connectivity failures on-site and remotely, minimizing client downtime.',
-            'Continuous network monitoring to proactively identify risks and maintain regulatory compliance.',
+            'Deployed network infrastructure for residential and business clients: routers, switches and structured cabling.',
+            'Diagnosed and fixed connectivity failures on site and remotely, reducing client downtime.',
+            'Monitored the network continuously to anticipate incidents and meet industry regulations.',
           ],
         },
       ],
     },
 
-    projects: {
-      title: 'Projects',
-      items: [
+    skills: {
+      title: 'Skills',
+      intro: "Grouped by area and linked to the work where I've used them.",
+      usedIn: 'Used in',
+      groups: [
         {
-          name:   'eduPy — Automatic Python Exercise Generation',
-          origin: 'UAM Research',
-          desc:   'Active research at UAM: an extension of Wodel-EDU that uses LLMs and model mutation to automatically generate and grade Python programming exercises. Developed in collaboration with UAM professors, with publication potential — where AI stops being just a tool and becomes a collaborator in the educational process.',
-          tags:   ['Python', 'MDE', 'LLMs', 'Education', 'Wodel-EDU'],
-          github: 'https://github.com/davidpill47',
+          name: 'AI & machine learning',
+          items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Predictive models', 'LLM APIs (OpenAI, Gemini)'],
+          evidence: "HVR Energy (predictive maintenance), master's thesis, Adaptech, Seoul demand prediction, CNN",
         },
         {
-          name:   'Adaptech — Adaptive Tutoring System',
-          origin: "Master's UAM",
-          desc:   'Intelligent adaptive tutoring system that models the student profile in real time and personalizes educational content accordingly. Combines User Modelling techniques with adaptive logic — the kind of system that makes a real difference in EdTech.',
-          tags:   ['Python', 'AI', 'Adaptive Systems', 'Machine Learning'],
-          github: 'https://github.com/davidpill47/AdapTech',
+          name: 'Data & automation',
+          items: ['pandas', 'SQL / PostgreSQL', 'Grafana', 'Power BI', 'Advanced Excel', 'n8n', 'Make', 'Power Automate', 'REST APIs'],
+          evidence: 'HVR Energy, invoice analysis at Coopmego',
         },
         {
-          name:   'CNN Face Gender Classification',
-          origin: "Master's UAM",
-          desc:   'Deep Learning applied to computer vision: designed and trained a CNN from scratch on the LFW dataset, then compared it against a Transfer Learning approach. Rigorous evaluation using accuracy, F1 and ROC curves to validate architectural decisions.',
-          tags:   ['Keras', 'TensorFlow', 'scikit-learn', 'Python', 'CNN'],
-          github: 'https://github.com/davidpill47/cnn-face-gender-classification',
+          name: 'Software engineering',
+          items: ['Python', 'JavaScript', 'C++', 'Git', 'Docker', 'Automated testing', 'CI with GitHub Actions', 'Agile / Scrum'],
+          evidence: 'RDS (215 tests and continuous integration), Adaptech',
         },
         {
-          name:   'Seoul Bike Sharing Demand Prediction',
-          origin: "Master's UAM",
-          desc:   'Predicted hourly bike rental demand in Seoul by integrating weather, time and calendar variables. Evaluated and compared Ridge Regression, MLP and SVR with cross-validation and GridSearchCV — demonstrating how the right data transforms a complex problem into an actionable model.',
-          tags:   ['scikit-learn', 'pandas', 'seaborn', 'Python', 'ML'],
-          github: 'https://github.com/davidpill47/seoul-bike-sharing-prediction',
+          name: 'Web & accessibility',
+          items: ['HTML & CSS', 'Astro', 'Nuxt / Vue', 'Firebase', 'WCAG 2.1 AA', 'PWA'],
+          evidence: 'RDS, RoundTable, this portfolio',
         },
         {
-          name:   'ROS2 Robot Dog — Full Software Stack',
-          origin: "Master's UAM",
-          desc:   'Full software stack for a physical robot dog. Multi-node ROS2 architecture with real-time computer vision (OpenCV), autonomous obstacle evasion, gamepad control and battery telemetry. Containerized with Docker and deployed on Raspberry Pi — an embedded system end to end.',
-          tags:   ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi', 'GPIO'],
-          github: 'https://github.com/DanielAlonsoPardo/robo-lad',
+          name: 'Robotics & embedded systems',
+          items: ['ROS2', 'Docker', 'Raspberry Pi', 'GPIO', 'Ultrasonic sensors', 'Computer vision'],
+          evidence: 'ROS2 quadruped robot (obstacle avoidance)',
         },
         {
-          name:   'RoundTable — Group Decision Making',
-          origin: "Master's UAM",
-          desc:   'Real-time collaborative web platform for group decision-making. Designed with a focus on human-computer interaction and user experience — because the best technology is the kind people actually want to use.',
-          tags:   ['JavaScript', 'Web', 'Real-time', 'UX'],
-          github: 'https://github.com/acevezl/roundtable-app',
-        },
-        {
-          name:   'Automobile Dataset Analysis',
-          origin: 'UTPL University',
-          desc:   'Exploratory analysis and preprocessing of an automobile dataset. Data cleaning, missing value imputation, normalization and classification with Machine Learning models.',
-          tags:   ['pandas', 'scikit-learn', 'matplotlib', 'Python'],
-          github: 'https://github.com/davidpill47/Automovile-Proyect',
+          name: 'Infrastructure & IT support',
+          items: ['Linux', 'Windows Server', 'Cisco', 'TCP/IP', 'LAN/WAN', 'VPN', 'Virtualization', 'Zabbix', 'ITIL', 'Jira', 'GLPI'],
+          evidence: 'Telydata, Coopmego',
         },
       ],
     },
 
     education: {
-      title: 'Education & Certifications',
+      title: 'Education',
+      degreesLabel: 'Degrees',
+      certsLabel: 'Certifications',
       degrees: [
         {
-          degree: "Master's in Intelligent Interactive Systems",
-          school: 'Autonomous University of Madrid',
-          period: 'Sep 2025 – Present',
-          note:   'Excellence Scholarship recipient',
+          degree: 'MSc in Intelligent Interactive Systems',
+          school: 'Universidad Autónoma de Madrid (UAM)',
+          period: 'Sep 2025 – Jul 2027 (expected)',
+          notes: ['Excellence Scholarship', 'Highest distinction (Matrícula de Honor) in Human-Computer Interaction'],
+          detail: "Master's thesis on automatic generation of programming exercises with LLMs.",
         },
         {
-          degree: 'International Mobility — Computer Science',
-          school: 'Eötvös Loránd University, Budapest',
-          period: 'Aug 2024 – May 2025',
-          note:   'Data Science · English-taught program',
+          degree: "International exchange · Courses from the MSc in Data Science",
+          school: 'Eötvös Loránd University (ELTE), Budapest',
+          period: 'Sep 2024 – Feb 2025',
+          detail: 'Taught in English.',
         },
         {
-          degree: 'BSc Computer Science Engineering',
-          school: 'Private Technical University of Loja (UTPL)',
+          degree: 'BSc in Computer Science Engineering',
+          school: 'Universidad Técnica Particular de Loja (UTPL), Ecuador',
           period: '2018 – 2023',
-          note:   '',
+          detail: "Bachelor's thesis on AI tools for K-12 education.",
         },
       ],
       certs: [
-        { name: 'ITIL Foundation',                      issuer: 'Integrate 45',            year: '2024' },
-        { name: 'Cisco — Switching, Routing & Wireless', issuer: 'Cisco Networking Academy', year: '2022' },
-        { name: 'Microsoft 365 Fundamentals',            issuer: 'Microsoft',               year: 'In progress' },
-        { name: 'Project Management & Agile',            issuer: 'Santander Open Academy',  year: '2024' },
+        { name: 'ITIL Foundation', issuer: 'Integrate 45', year: '2024' },
+        { name: 'CCNA: Switching, Routing & Wireless Essentials', issuer: 'Cisco Networking Academy', year: '2022' },
+        { name: 'Project Management & Agile', issuer: 'Santander Open Academy', year: '2024' },
       ],
     },
 
-    community: {
-      title:   'Community',
-      org:     'GDG on Campus UAM',
-      role:    'Active member',
-      since:   'Since March 2026',
-      desc:    'GDG on Campus UAM is where technical curiosity becomes community. I participate in talks, workshops and events where we share what we are building, learning and breaking — with Google technologies and beyond.',
-      link:    'https://gdguam.es',
+    contact: {
+      title: "Let's talk",
+      subtitle:
+        "I'm open to jobs and collaborations in AI, data and software development. Availability: part-time (up to 30 h/week) until I finish my master's, and full-time from July 2027. Email me or use the form.",
+      email: EMAIL,
+      linkedin: 'linkedin.com/in/dapillco47',
+      github: 'github.com/davidpill47',
+      formName: 'Name',
+      formEmail: 'Email',
+      formMessage: 'Message',
+      formSend: 'Send message',
+      formSending: 'Sending…',
+      formOk: "Message sent. I'll get back to you as soon as I can.",
+      formError: `The message couldn't be sent. Please try again or email me at ${EMAIL}.`,
     },
 
-    contact: {
-      title:       "Let's talk",
-      subtitle:    "I'm looking for my next challenge — internships, projects or collaborations where AI, data or systems have something interesting to solve. Reach out.",
-      email:       'contact.davidpill@gmail.com',
-      linkedin:    'linkedin.com/in/dapillco47',
-      github:      'github.com/davidpill47',
-      formName:    'Name',
-      formEmail:   'Email',
-      formMessage: 'Message',
-      formSend:    'Send message',
-    },
+    footer: { built: 'Built with Astro', source: 'Source code' },
+    notFound: { title: 'Page not found', text: "The page you're looking for doesn't exist or has moved.", back: 'Back to home' },
   },
-} as const
+}

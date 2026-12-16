@@ -9,14 +9,14 @@ const { lang } = Astro.props
 const t = ui[lang].experience
 ---
 
-<section id="experience">
+<section id="experience" aria-labelledby="experience-title">
   <div class="section__inner">
-    <h2 class="section__title">{t.title}</h2>
+    <h2 class="section__title" id="experience-title">{t.title}</h2>
 
-    <div class="timeline">
+    <ol class="timeline">
       {t.jobs.map((job, i) => (
-        <div class="timeline__item" data-index={i}>
-          <div class="timeline__marker">
+        <li class="timeline__item reveal">
+          <div class="timeline__marker" aria-hidden="true">
             <div class="timeline__dot"></div>
             {i < t.jobs.length - 1 && <div class="timeline__line"></div>}
           </div>
@@ -37,25 +37,23 @@ const t = ui[lang].experience
             <ul class="timeline__bullets">
               {job.bullets.map((bullet) => (
                 <li class="timeline__bullet">
-                  <span class="timeline__bullet-icon"></span>
+                  <span class="timeline__bullet-icon" aria-hidden="true"></span>
                   {bullet}
                 </li>
               ))}
             </ul>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
 
 <style>
-  section {
-    padding: 5rem 2rem;
-  }
 
   .timeline {
     margin-top: 2.5rem;
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -80,14 +78,14 @@ const t = ui[lang].experience
     height: 12px;
     border-radius: 50%;
     background: var(--color-surface);
-    border: 2px solid var(--color-accent);
+    border: 2px solid var(--color-accent-bright);
     flex-shrink: 0;
     transition: background 0.2s;
     z-index: 1;
   }
 
   .timeline__item:hover .timeline__dot {
-    background: var(--color-accent);
+    background: var(--color-accent-bright);
   }
 
   .timeline__line {
@@ -109,8 +107,7 @@ const t = ui[lang].experience
   }
 
   .timeline__item:hover .timeline__card {
-    border-color: var(--color-accent);
-    transform: translateX(3px);
+    border-color: rgba(var(--accent-rgb), 0.45);
   }
 
   .timeline__card-header {
@@ -180,9 +177,9 @@ const t = ui[lang].experience
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-accent-bright);
     flex-shrink: 0;
-    margin-top: 7px;
+    margin-top: 0.6em;
   }
 
   @media (max-width: 600px) {

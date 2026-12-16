@@ -3,36 +3,75 @@
    David Pillco Portfolio
 ───────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap');
-
 :root {
-  /* Fonts */
-  --font-display:    'Syne', sans-serif;
-  --font-mono:       'DM Mono', monospace;
-  --font-body:       'DM Sans', sans-serif;
+  color-scheme: light;
 
-  /* Accent — electric teal */
-  --color-accent:       #0ea5a0;
-  --color-accent-hover: #0c9490;
-  --accent-rgb:         14, 165, 160;
+  /* Fonts (self-hosted via @fontsource, see Layout.astro) */
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-mono:    'DM Mono', ui-monospace, monospace;
+  --font-body:    'DM Sans', system-ui, sans-serif;
 
-  /* Light mode */
-  --color-bg:           #f9f8f6;
-  --color-surface:      #ffffff;
-  --color-surface-2:    #f1f0ed;
-  --color-border:       #e2e0da;
-  --color-text-primary: #1a1916;
-  --color-text-secondary: #6b6860;
+  /* Accent — teal. --color-accent is text-safe (≥ 4.5:1 on every surface). */
+  --color-accent:        #0a7570;
+  --color-accent-hover:  #08615d;
+  --color-accent-bright: #0ea5a0; /* decoration only: rings, dots, lines */
+  --color-on-accent:     #ffffff;
+  --accent-rgb:          10, 117, 112;
+
+  /* Light theme */
+  --color-bg:             #f9f8f6;
+  --color-bg-rgb:         249, 248, 246;
+  --color-surface:        #ffffff;
+  --color-surface-2:      #f1f0ed;
+  --color-border:         #e2e0da;
+  --color-text-primary:   #1a1916;
+  --color-text-secondary: #5f5c55;
+  --color-success:        #0a7570;
+  --color-error:          #b42318;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --content-width: 1100px;
 }
 
+/* Dark theme: chosen explicitly… */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-accent:        #34d3c9;
+  --color-accent-hover:  #5eead4;
+  --color-accent-bright: #34d3c9;
+  --color-on-accent:     #0f0f0e;
+  --accent-rgb:          52, 211, 201;
+  --color-bg:             #0f0f0e;
+  --color-bg-rgb:         15, 15, 14;
+  --color-surface:        #181816;
+  --color-surface-2:      #222220;
+  --color-border:         #2e2d2a;
+  --color-text-primary:   #f0ede8;
+  --color-text-secondary: #a9a59d;
+  --color-success:        #34d3c9;
+  --color-error:          #ff8a80;
+}
+
+/* …or inherited from the system when no choice has been saved (also without JS) */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg:           #0f0f0e;
-    --color-surface:      #181816;
-    --color-surface-2:    #222220;
-    --color-border:       #2e2d2a;
-    --color-text-primary: #f0ede8;
-    --color-text-secondary: #9c9890;
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-accent:        #34d3c9;
+    --color-accent-hover:  #5eead4;
+    --color-accent-bright: #34d3c9;
+    --color-on-accent:     #0f0f0e;
+    --accent-rgb:          52, 211, 201;
+    --color-bg:             #0f0f0e;
+    --color-bg-rgb:         15, 15, 14;
+    --color-surface:        #181816;
+    --color-surface-2:      #222220;
+    --color-border:         #2e2d2a;
+    --color-text-primary:   #f0ede8;
+    --color-text-secondary: #a9a59d;
+    --color-success:        #34d3c9;
+    --color-error:          #ff8a80;
   }
 }
 
@@ -44,6 +83,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px; /* fixed navbar */
+  overflow-x: hidden;
 }
 
 body {
@@ -53,6 +94,8 @@ body {
   color: var(--color-text-primary);
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 img {
@@ -65,8 +108,31 @@ a {
   text-decoration: none;
 }
 
+ul { list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.25);
+}
+
+/* ── Sections ── */
 section {
-  padding: 5rem 2rem;
+  padding: 5.5rem 2rem;
+}
+
+.section--alt {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.section__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
 }
 
 .section__title {
@@ -74,24 +140,140 @@ section {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--color-text-primary);
-  margin-bottom: 0.5rem;
 }
 
 .section__title::after {
   content: '.';
+  color: var(--color-accent-bright);
+}
+
+.section__intro {
+  margin-top: 0.75rem;
+  max-width: 640px;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* ── Shared chips ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}
+
+.chip--accent {
   color: var(--color-accent);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: rgba(var(--accent-rgb), 0.25);
 }
 
-.section__inner {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-html, body {
-  overflow-x: hidden;
-  max-width: 100%;
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
-* {
-  box-sizing: border-box;
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+}
+
+.btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); transform: translateY(-1px); }
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.btn--outline:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-1px); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--accent-rgb), 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+
+.text-link:hover { text-decoration-color: currentColor; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Reveal on scroll (only when JS is on and motion is allowed) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  section { padding: 4rem 1.25rem; }
 }

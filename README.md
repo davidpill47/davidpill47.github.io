@@ -1,43 +1,45 @@
 # davidpill47.github.io
 
-Personal portfolio website built with Astro and Tailwind CSS.
+Portfolio personal de **David Pillco**, ingeniero en computación (IA aplicada y sistemas interactivos), hecho con [Astro](https://astro.build) y desplegado en GitHub Pages.
 
-## 🌐 Live
+🌐 [davidpill47.github.io](https://davidpill47.github.io) · [English](https://davidpill47.github.io/en/)
 
-[davidpill47.github.io](https://davidpill47.github.io)
+## Características
 
-## 🛠️ Built with
+- Bilingüe (español e inglés) con `hreflang`, `canonical` y vista previa al compartir (Open Graph)
+- Tema claro y oscuro: sigue al sistema y recuerda la elección del visitante
+- Accesible: contraste WCAG AA en ambos temas, enlace para saltar al contenido, foco visible, menú con teclado y movimiento reducido
+- Tipografías alojadas en la propia web (sin peticiones a Google Fonts)
+- Datos estructurados `schema.org/Person`, `sitemap.xml` y `robots.txt`
+- Formulario de contacto con [Formspree](https://formspree.io), mensajes en el idioma de la página y campo anti-spam
+- Despliegue automático con GitHub Actions al hacer push a `main`
 
-- [Astro](https://astro.build) — static site framework
-- [Tailwind CSS](https://tailwindcss.com) — styling
-- [Formspree](https://formspree.io) — contact form
-- [GitHub Pages](https://pages.github.com) — hosting
+## Estructura
 
-## ✨ Features
-
-- Bilingual — Spanish and English
-- Fully responsive — mobile and desktop
-- Dark mode support
-- Downloadable CV
-- Contact form
-- Deployed automatically via GitHub Actions
-
-## 📁 Structure
-
+```
 src/
-├── components/   # Hero, About, Skills, Experience, Projects, Education, Community, Contact
-├── layouts/      # Main layout with Navbar
-├── pages/        # ES (index.astro) and EN (en/index.astro)
-├── styles/       # Global CSS and design tokens
-└── i18n.ts       # All bilingual content
+├── i18n.ts       # TODO el contenido (es/en): textos, proyectos, experiencia…
+├── components/   # Hero, About, Projects, Research, Experience, Skills, Education, Contact
+├── layouts/      # Layout con SEO, barra de navegación, tema y pie
+├── pages/        # index.astro (es), en/index.astro (en), 404.astro
+└── styles/       # global.css: colores, tipografía y componentes comunes
+public/
+├── cv-david-pillco.pdf
+├── og-es.jpg, og-en.jpg      # imagen al compartir el enlace
+├── projects/                 # capturas de los proyectos
+└── robots.txt, sitemap.xml
+```
 
-## 🚀 Run locally
+Para cambiar cualquier texto o añadir un proyecto basta con editar `src/i18n.ts`.
+
+## Ejecutar en local
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm run build    # genera dist/
 ```
 
-## 📬 Contact
+## Contacto
 
-[contact.davidpill@gmail.com](mailto:contact.davidpill@gmail.com)
+[contact.davidpill@gmail.com](mailto:contact.davidpill@gmail.com) · [LinkedIn](https://linkedin.com/in/dapillco47)
