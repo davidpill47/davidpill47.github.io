@@ -175,7 +175,7 @@ export const ui: Record<Lang, Dict> = {
           name: 'RDS · Cita previa médica automatizada',
           context: 'Máster UAM · Equipo de 3 · 2026',
           summary:
-            'Prototipo que reduce la petición de una cita médica a un único formulario: verifica el seguro, busca hueco en los hospitales y confirma la cita. Funciona en local, con datos ficticios, en tres idiomas (es, en, zh) y solo con la biblioteca estándar de Python.',
+            'Pedir una cita médica con seguro privado exige comprobar la póliza, buscar hueco y confirmar por separado. En equipo desarrollamos un sistema que lo resuelve en un único formulario: verifica el seguro, busca hueco en los hospitales y confirma la cita, en tres idiomas (es, en, zh) y solo con la biblioteca estándar de Python.',
           role: 'Responsable de 2 de los 4 dominios del sistema: verificación de seguros, y accesibilidad y móvil.',
           bullets: [
             'Implementé las reglas de seguros (periodo de carencia y autorización previa por especialidad con caducidad) sin modificar el contrato común entre dominios, con 23 pruebas propias.',
@@ -199,9 +199,9 @@ export const ui: Record<Lang, Dict> = {
         },
         {
           name: 'Yatoy · Avisos de llegada y salida en tiempo real',
-          context: 'Proyecto personal · Individual · 2026',
+          context: 'Proyecto individual · 2026',
           summary:
-            'Sistema completo para que un grupo de personas de confianza sepa, sin tener que preguntar, cuándo alguien llega a sus lugares habituales o sale de ellos. Compartir la ubicación es voluntario, siempre visible y se puede pausar en cualquier momento.',
+            'Saber si alguien ha llegado bien suele obligar a preguntar o a compartir la ubicación sin control. Diseñé un sistema que avisa automáticamente cuando alguien llega a sus lugares habituales o sale de ellos, con la ubicación compartida de forma voluntaria, siempre visible y que se puede pausar en cualquier momento.',
           role: 'Diseño, desarrollo y despliegue de principio a fin: app Android, web, servidor, base de datos y CI/CD.',
           bullets: [
             'App Android en Kotlin con servicio en primer plano y geocercas. Un detector propio, independiente de Android y cubierto por pruebas, confirma cada llegada o salida con varias mediciones para no avisar por los saltos del GPS.',
@@ -219,9 +219,9 @@ export const ui: Record<Lang, Dict> = {
         },
         {
           name: 'Adaptech · Tutor inteligente adaptativo',
-          context: 'Máster UAM · Sistemas Adaptativos y Modelado de Usuarios',
+          context: 'Máster UAM · Proyecto individual',
           summary:
-            'Tutor inteligente para aprender Python que infiere rasgos del estudiante a partir de cómo escribe y ejecuta código, sin interrumpirle con cuestionarios, y adapta los retos y la ayuda en tiempo real.',
+            'Los tutores de programación suelen tratar igual a todos los estudiantes y, para personalizar, dependen de cuestionarios que interrumpen. Adaptech es un tutor inteligente para aprender Python que infiere el perfil del estudiante a partir de cómo escribe y ejecuta código, y adapta en tiempo real los retos y la ayuda.',
           bullets: [
             'Registra en segundo plano los eventos del editor (ediciones, ejecuciones, pausas y pistas pedidas) y calcula 4 rasgos del modelo Alternative Five de Zuckerman.',
             'Clasifica al estudiante en 7 perfiles (bloqueado, ansioso, explorador, perfeccionista…) y ajusta la dificultad y el tipo de reto.',
@@ -239,7 +239,7 @@ export const ui: Record<Lang, Dict> = {
           name: 'Predicción de demanda de bicicletas en Seúl',
           context: 'Máster UAM · Aprendizaje automático',
           summary:
-            'Modelo que predice la demanda horaria de bicicletas compartidas en Seúl a partir de variables meteorológicas, horarias y de calendario.',
+            'Los sistemas de bicicletas compartidas necesitan anticipar la demanda para redistribuir las bicicletas a tiempo. Construí un modelo que predice la demanda horaria en Seúl a partir de variables meteorológicas, horarias y de calendario, con un R² de 0,82 en test.',
           bullets: [
             'El análisis exploratorio mostró que la temperatura (r = 0,54) y la hora del día (r = 0,41) influyen claramente en la demanda.',
             'Comparé Ridge, MLP (individual y en ensemble) y SVR con validación cruzada y búsqueda de hiperparámetros (GridSearchCV).',
@@ -255,32 +255,25 @@ export const ui: Record<Lang, Dict> = {
       ],
       other: [
         {
+          name: 'Informes técnicos por voz con IA en el dispositivo',
+          context: 'Proyecto individual · 2026',
+          desc: 'Redactar el informe de una intervención técnica lleva tiempo, y el dictado genérico falla con la terminología y depende de la conexión. Desarrollé una app Android en la que el técnico dicta el informe por apartados mientras trabaja y obtiene el texto listo para compartir, procesado por completo en el móvil: sin conexión y sin que el audio salga del dispositivo. Integré whisper.cpp en C++ mediante JNI, con tres modelos y carga de la librería optimizada según el procesador; diseñé un algoritmo de audio que acorta las pausas largas según el ruido de fondo para no perder frases, y añadí vocabulario técnico configurable y traducción al inglés. La CI compila la librería nativa y el APK, valida la transcripción con audio sintetizado y prueba la app en un Android virtual.',
+          stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'GitHub Actions'],
+          note: 'Código privado',
+        },
+        {
           name: 'Robot cuadrúpedo con ROS2',
           context: 'Máster UAM · Proyecto en equipo',
-          desc: 'Software para un robot perro real con arquitectura multinodo en ROS2: visión con OpenCV, evasión de obstáculos, control por mando y telemetría de batería, contenerizado con Docker en una Raspberry Pi. Mi parte: los nodos del sensor de ultrasonidos y de evasión de obstáculos, su integración con las acciones de movimiento del robot y los avisos sonoros durante las maniobras.',
+          desc: 'Un robot cuadrúpedo que se desplaza de forma autónoma necesita detectar obstáculos y reaccionar a tiempo. En equipo desarrollamos el software de un robot perro real con arquitectura multinodo en ROS2 (visión con OpenCV, control por mando y telemetría de batería), desplegado con Docker en una Raspberry Pi. Mi parte: los nodos del sensor de ultrasonidos y de evasión de obstáculos, su integración con las acciones de movimiento y los avisos sonoros durante las maniobras.',
           stack: ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi'],
           note: 'Repositorio privado del equipo',
         },
         {
           name: 'RoundTable · Decisiones en grupo',
           context: 'Máster UAM · Proyecto en equipo',
-          desc: 'Aplicación web progresiva para decidir en grupo en tiempo real: crear una mesa, invitar participantes, proponer opciones y votar. Me encargué de la fase de votación y de la visualización de resultados, y colaboré en el resto de la aplicación.',
+          desc: 'Tomar una decisión en grupo por mensajes se alarga y cuesta ver el consenso. En equipo desarrollamos una aplicación web progresiva para decidir en tiempo real: crear una mesa, invitar participantes, proponer opciones y votar. Desarrollé la fase de votación y la visualización de los resultados en tiempo real, y colaboré en el resto de la aplicación.',
           stack: ['Nuxt 4', 'Vue 3', 'Vuetify', 'Pinia', 'Firebase'],
           code: 'https://github.com/acevezl/roundtable-app',
-        },
-        {
-          name: 'Clasificación de género con CNN',
-          context: 'Máster UAM · Deep learning',
-          desc: 'Clasificación de imágenes faciales del dataset LFW: comparé una CNN diseñada desde cero con un enfoque de transfer learning, evaluando exactitud, F1 y curvas ROC.',
-          stack: ['Keras', 'TensorFlow', 'scikit-learn'],
-          code: 'https://github.com/davidpill47/cnn-face-gender-classification',
-        },
-        {
-          name: 'Análisis de un dataset de automóviles',
-          context: 'Grado UTPL',
-          desc: 'Limpieza, imputación de valores faltantes y normalización de datos, y comparación de clasificadores: el mejor alcanzó un 73 % de exactitud en test.',
-          stack: ['pandas', 'scikit-learn', 'matplotlib'],
-          code: 'https://github.com/davidpill47/Automovile-Proyect',
         },
       ],
     },
@@ -297,7 +290,7 @@ export const ui: Record<Lang, Dict> = {
           title: 'eduPy · Asistente con LLMs para crear ejercicios de programación',
           where: 'Escuela Politécnica Superior · UAM',
           period: 'En curso',
-          desc: 'Asistente en Python que, con la API de OpenAI, genera enunciados, distractores y retroalimentación de ejercicios de programación a partir de lenguaje natural. Forma parte de la línea de investigación Wodel-EDU de la EPS-UAM, basada en ingeniería dirigida por modelos y mutación.',
+          desc: 'Crear buenos ejercicios de programación (enunciado, opciones incorrectas plausibles y retroalimentación) lleva mucho tiempo al profesorado. Desarrollo un asistente en Python que los genera con la API de OpenAI a partir de una descripción en lenguaje natural, dentro de la línea de investigación Wodel-EDU de la EPS-UAM, basada en ingeniería dirigida por modelos y mutación.',
           tags: ['Python', 'API de OpenAI', 'LLMs', 'Wodel-EDU'],
         },
         {
@@ -305,7 +298,7 @@ export const ui: Record<Lang, Dict> = {
           title: 'Herramientas de IA para la educación K-12',
           where: 'UTPL · Ecuador',
           period: '2023',
-          desc: 'Evalué tres herramientas que acercan el aprendizaje automático a la educación primaria y secundaria: PictoBlox, Machine Learning for Kids y LearningML.',
+          desc: 'Acercar el aprendizaje automático a primaria y secundaria requiere herramientas adecuadas para cada edad. Evalué tres de ellas (PictoBlox, Machine Learning for Kids y LearningML) y comparé su utilidad para la enseñanza en el aula.',
           tags: ['IA en educación', 'Aprendizaje automático'],
         },
       ],
@@ -369,8 +362,8 @@ export const ui: Record<Lang, Dict> = {
       groups: [
         {
           name: 'IA y machine learning',
-          items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Modelos predictivos', 'APIs de LLMs (OpenAI, Gemini)'],
-          evidence: 'HVR Energy (mantenimiento predictivo), TFM, Adaptech, predicción en Seúl, CNN',
+          items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Modelos predictivos', 'APIs de LLMs (OpenAI, Gemini)', 'Voz a texto (whisper.cpp)'],
+          evidence: 'HVR Energy (mantenimiento predictivo), TFM, Adaptech, predicción en Seúl, informes técnicos por voz',
         },
         {
           name: 'Datos y automatización',
@@ -524,7 +517,7 @@ export const ui: Record<Lang, Dict> = {
           name: 'RDS · Automated Medical Appointment Booking',
           context: "UAM Master's · Team of 3 · 2026",
           summary:
-            'A prototype that turns booking a medical appointment into a single form: it verifies the insurance policy, finds a free slot across hospitals and confirms the appointment. It runs locally on fictional data, in three languages (es, en, zh), using only the Python standard library.',
+            'Booking a medical appointment with private insurance means checking the policy, finding a slot and confirming separately. As a team, we built a system that handles it in a single form: it verifies the insurance, finds a free slot across hospitals and confirms the appointment, in three languages (es, en, zh) using only the Python standard library.',
           role: 'Owner of 2 of the 4 system domains: insurance verification, and accessibility & mobile.',
           bullets: [
             'Implemented the insurance rules (waiting periods and per-specialty prior authorization with expiry) without changing the shared contract between domains, backed by 23 tests of my own.',
@@ -548,9 +541,9 @@ export const ui: Record<Lang, Dict> = {
         },
         {
           name: 'Yatoy · Real-time arrival and departure alerts',
-          context: 'Personal project · Solo · 2026',
+          context: 'Solo project · 2026',
           summary:
-            'An end-to-end system that lets a small group of trusted people know, without having to ask, when someone arrives at or leaves their usual places. Location sharing is voluntary, always visible and can be paused at any time.',
+            'Knowing whether someone has arrived safely usually means asking, or sharing a location with no control over it. I designed a system that automatically lets a trusted group know when someone arrives at or leaves their usual places, with location sharing that is voluntary, always visible and can be paused at any time.',
           role: 'Designed, built and deployed end to end: Android app, web app, backend, database and CI/CD.',
           bullets: [
             'Android app in Kotlin with a foreground service and geofences. A custom detector, independent of Android and covered by tests, confirms each arrival or departure across several readings so GPS jumps do not trigger false alerts.',
@@ -568,9 +561,9 @@ export const ui: Record<Lang, Dict> = {
         },
         {
           name: 'Adaptech · Adaptive Intelligent Tutor',
-          context: "UAM Master's · Adaptive Systems & User Modelling",
+          context: "UAM Master's · Solo project",
           summary:
-            'An intelligent tutor for learning Python that infers student traits from how they write and run code, without interrupting them with questionnaires, and adapts challenges and support in real time.',
+            'Programming tutors tend to treat every student the same and rely on disruptive questionnaires to personalize. Adaptech is an intelligent tutor for learning Python that infers the student\'s profile from how they write and run code, and adapts challenges and help in real time.',
           bullets: [
             "Silently logs editor events (edits, runs, pauses and hint requests) and computes 4 traits from Zuckerman's Alternative Five model.",
             'Classifies the student into 7 profiles (stuck, anxious, explorer, perfectionist…) and adjusts difficulty and challenge type.',
@@ -588,7 +581,7 @@ export const ui: Record<Lang, Dict> = {
           name: 'Seoul Bike-Sharing Demand Prediction',
           context: "UAM Master's · Machine Learning",
           summary:
-            'A model that predicts hourly bike-sharing demand in Seoul from weather, time-of-day and calendar features.',
+            'Bike-sharing systems need to anticipate demand to rebalance bikes in time. I built a model that predicts hourly demand in Seoul from weather, time and calendar features, reaching R² = 0.82 on the test set.',
           bullets: [
             'Exploratory analysis showed that temperature (r = 0.54) and hour of day (r = 0.41) clearly drive demand.',
             'Compared Ridge, MLP (single and ensemble) and SVR using cross-validation and hyperparameter search (GridSearchCV).',
@@ -604,32 +597,25 @@ export const ui: Record<Lang, Dict> = {
       ],
       other: [
         {
+          name: 'On-device AI voice reports for technical support',
+          context: 'Solo project · 2026',
+          desc: 'Writing up a technical intervention takes time, and generic dictation struggles with technical terms and needs a connection. I built an Android app where the technician dictates the report section by section while working and gets text ready to share, processed entirely on the phone: offline, and the audio never leaves the device. I integrated whisper.cpp in C++ through JNI, with three models and automatic loading of the library optimized for the phone’s processor; designed an audio algorithm that shortens long pauses based on background noise so no sentence is lost; and added a configurable technical vocabulary and translation into English. CI builds the native library and the APK, validates the transcription with synthesized audio and tests the app on a virtual Android device.',
+          stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'GitHub Actions'],
+          note: 'Private code',
+        },
+        {
           name: 'ROS2 Quadruped Robot',
           context: "UAM Master's · Team project",
-          desc: "Software for a real robot dog built as a multi-node ROS2 architecture: OpenCV vision, obstacle avoidance, gamepad control and battery telemetry, containerized with Docker on a Raspberry Pi. My part: the ultrasonic-sensor and obstacle-avoidance nodes, their integration with the robot's movement actions, and audio cues during avoidance maneuvers.",
+          desc: "A quadruped robot that moves autonomously needs to detect obstacles and react in time. As a team, we built the software for a real robot dog with a multi-node ROS2 architecture (OpenCV vision, gamepad control and battery telemetry), deployed with Docker on a Raspberry Pi. My part: the ultrasonic sensor and obstacle-avoidance nodes, their integration with the robot's movement actions, and audio cues during manoeuvres.",
           stack: ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi'],
           note: 'Private team repository',
         },
         {
           name: 'RoundTable · Group Decision-Making',
           context: "UAM Master's · Team project",
-          desc: 'A progressive web app for making group decisions in real time: create a table, invite participants, propose options and vote. I owned the voting phase and the results view, and contributed across the rest of the app.',
+          desc: 'Making a group decision over chat drags on and makes consensus hard to see. As a team, we built a progressive web app for deciding in real time: create a table, invite participants, propose options and vote. I built the voting phase and the real-time results view, and contributed to the rest of the app.',
           stack: ['Nuxt 4', 'Vue 3', 'Vuetify', 'Pinia', 'Firebase'],
           code: 'https://github.com/acevezl/roundtable-app',
-        },
-        {
-          name: 'Face Gender Classification with CNNs',
-          context: "UAM Master's · Deep Learning",
-          desc: 'Gender classification on the LFW face dataset: compared a CNN designed from scratch with a transfer-learning approach, evaluated with accuracy, F1 and ROC curves.',
-          stack: ['Keras', 'TensorFlow', 'scikit-learn'],
-          code: 'https://github.com/davidpill47/cnn-face-gender-classification',
-        },
-        {
-          name: 'Automobile Dataset Analysis',
-          context: 'BSc · UTPL',
-          desc: 'Data cleaning, missing-value imputation and normalization, followed by a comparison of classifiers; the best one reached 73% test accuracy.',
-          stack: ['pandas', 'scikit-learn', 'matplotlib'],
-          code: 'https://github.com/davidpill47/Automovile-Proyect',
         },
       ],
     },
@@ -646,7 +632,7 @@ export const ui: Record<Lang, Dict> = {
           title: 'eduPy · LLM assistant for creating programming exercises',
           where: 'Escuela Politécnica Superior · UAM',
           period: 'In progress',
-          desc: "A Python assistant that uses the OpenAI API to generate problem statements, distractors and feedback for programming exercises from natural-language input. It is part of the Wodel-EDU research line at UAM's Escuela Politécnica Superior, which builds on model-driven engineering and mutation.",
+          desc: "Writing good programming exercises (problem statement, plausible wrong answers and feedback) takes teachers a lot of time. I am building a Python assistant that generates them with the OpenAI API from a natural-language description, within the Wodel-EDU research line at UAM's Escuela Politécnica Superior, which builds on model-driven engineering and mutation.",
           tags: ['Python', 'OpenAI API', 'LLMs', 'Wodel-EDU'],
         },
         {
@@ -654,7 +640,7 @@ export const ui: Record<Lang, Dict> = {
           title: 'AI tools for K-12 education',
           where: 'UTPL · Ecuador',
           period: '2023',
-          desc: 'Evaluated three tools that bring machine learning into primary and secondary education: PictoBlox, Machine Learning for Kids and LearningML.',
+          desc: 'Bringing machine learning into primary and secondary school requires tools suited to each age group. I evaluated three of them (PictoBlox, Machine Learning for Kids and LearningML) and compared how useful they are for classroom teaching.',
           tags: ['AI in education', 'Machine learning'],
         },
       ],
@@ -718,8 +704,8 @@ export const ui: Record<Lang, Dict> = {
       groups: [
         {
           name: 'AI & machine learning',
-          items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Predictive models', 'LLM APIs (OpenAI, Gemini)'],
-          evidence: "HVR Energy (predictive maintenance), master's thesis, Adaptech, Seoul demand prediction, CNN",
+          items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Predictive models', 'LLM APIs (OpenAI, Gemini)', 'Speech-to-text (whisper.cpp)'],
+          evidence: "HVR Energy (predictive maintenance), master's thesis, Adaptech, Seoul demand prediction, on-device voice reports",
         },
         {
           name: 'Data & automation',
