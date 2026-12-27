@@ -194,7 +194,28 @@ export const ui: Record<Lang, Dict> = {
             width: 960,
             height: 696,
           },
-          note: 'Repositorio privado del equipo',
+          code: 'https://github.com/StarVoyager-code/rds-cita-previa',
+          note: 'Repositorio del equipo',
+        },
+        {
+          name: 'Yatoy · Avisos de llegada y salida en tiempo real',
+          context: 'Proyecto personal · Individual · 2026',
+          summary:
+            'Sistema completo para que un grupo de personas de confianza sepa, sin tener que preguntar, cuándo alguien llega a sus lugares habituales o sale de ellos. Compartir la ubicación es voluntario, siempre visible y se puede pausar en cualquier momento.',
+          role: 'Diseño, desarrollo y despliegue de principio a fin: app Android, web, servidor, base de datos y CI/CD.',
+          bullets: [
+            'App Android en Kotlin con servicio en primer plano y geocercas. Un detector propio, independiente de Android y cubierto por pruebas, confirma cada llegada o salida con varias mediciones para no avisar por los saltos del GPS.',
+            'Servidor en Cloudflare Workers que verifica la identidad de Firebase en cada petición, gestiona invitaciones con código que caduca a las 48 h y envía notificaciones push (FCM). Una tarea programada avisa si un móvil deja de dar señal durante 2,5 h.',
+            'Reglas de seguridad de Firestore probadas en emulador (solo el servidor crea grupos e invitaciones; nadie puede activar la ubicación de otra persona), web progresiva con mapa y widget de pantalla de inicio.',
+            'Integración y despliegue continuos con GitHub Actions, incluida una prueba de extremo a extremo de la app en un Android virtual.',
+          ],
+          metrics: [
+            { value: '48', label: 'pruebas automatizadas, más una E2E en Android' },
+            { value: '3', label: 'capas: Android, web y servidor' },
+            { value: '6', label: 'días del primer commit al despliegue' },
+          ],
+          stack: ['Kotlin', 'Android', 'Cloudflare Workers', 'Firebase', 'JavaScript', 'Leaflet', 'GitHub Actions'],
+          note: 'Código privado · disponible bajo petición',
         },
         {
           name: 'Adaptech · Tutor inteligente adaptativo',
@@ -358,13 +379,13 @@ export const ui: Record<Lang, Dict> = {
         },
         {
           name: 'Ingeniería de software',
-          items: ['Python', 'JavaScript', 'C++', 'Git', 'Docker', 'Pruebas automatizadas', 'CI con GitHub Actions', 'Agile / Scrum'],
-          evidence: 'RDS (215 pruebas e integración continua), Adaptech',
+          items: ['Python', 'JavaScript', 'Kotlin / Android', 'C++', 'Git', 'Docker', 'Pruebas automatizadas', 'CI/CD con GitHub Actions', 'Agile / Scrum'],
+          evidence: 'RDS (215 pruebas e integración continua), Yatoy (app Android y CI/CD), Adaptech',
         },
         {
           name: 'Web y accesibilidad',
-          items: ['HTML y CSS', 'Astro', 'Nuxt / Vue', 'Firebase', 'WCAG 2.1 AA', 'PWA'],
-          evidence: 'RDS, RoundTable, este portfolio',
+          items: ['HTML y CSS', 'Astro', 'Nuxt / Vue', 'Firebase', 'Cloudflare Workers', 'WCAG 2.1 AA', 'PWA'],
+          evidence: 'RDS, Yatoy, RoundTable, este portfolio',
         },
         {
           name: 'Robótica y sistemas embebidos',
@@ -382,12 +403,12 @@ export const ui: Record<Lang, Dict> = {
     education: {
       title: 'Formación',
       degreesLabel: 'Estudios',
-      certsLabel: 'Certificaciones',
+      certsLabel: 'Cursos y formación complementaria',
       degrees: [
         {
           degree: 'Máster en Sistemas Interactivos Inteligentes',
           school: 'Universidad Autónoma de Madrid (UAM)',
-          period: 'Sep 2025 – Jul 2027 (previsto)',
+          period: 'Sep 2025 – Jun 2027 (previsto)',
           notes: ['Beca de Excelencia', 'Matrícula de Honor en Interacción Persona-Ordenador'],
           detail: 'TFM sobre generación automática de ejercicios de programación con LLMs.',
         },
@@ -401,13 +422,15 @@ export const ui: Record<Lang, Dict> = {
           degree: 'Ingeniería en Ciencias de la Computación',
           school: 'Universidad Técnica Particular de Loja (UTPL), Ecuador',
           period: '2018 – 2023',
+          notes: ['Beca por excelencia académica y deportiva'],
           detail: 'TFG sobre herramientas de IA para la educación K-12.',
         },
       ],
       certs: [
-        { name: 'ITIL Foundation', issuer: 'Integrate 45', year: '2024' },
+        { name: 'ITIL 4 Foundation · curso de preparación (20 h)', issuer: 'Integra45', year: '2024' },
         { name: 'CCNA: Switching, Routing & Wireless Essentials', issuer: 'Cisco Networking Academy', year: '2022' },
-        { name: 'Project Management & Agile', issuer: 'Santander Open Academy', year: '2024' },
+        { name: 'Gestión de Proyectos y Metodología Agile', issuer: 'Santander Open Academy', year: '2024' },
+        { name: 'Transformación Digital', issuer: 'Santander Open Academy · MIT Professional Education', year: '2024' },
       ],
     },
 
@@ -520,7 +543,28 @@ export const ui: Record<Lang, Dict> = {
             width: 960,
             height: 696,
           },
-          note: 'Private team repository',
+          code: 'https://github.com/StarVoyager-code/rds-cita-previa',
+          note: 'Team repository',
+        },
+        {
+          name: 'Yatoy · Real-time arrival and departure alerts',
+          context: 'Personal project · Solo · 2026',
+          summary:
+            'An end-to-end system that lets a small group of trusted people know, without having to ask, when someone arrives at or leaves their usual places. Location sharing is voluntary, always visible and can be paused at any time.',
+          role: 'Designed, built and deployed end to end: Android app, web app, backend, database and CI/CD.',
+          bullets: [
+            'Android app in Kotlin with a foreground service and geofences. A custom detector, independent of Android and covered by tests, confirms each arrival or departure across several readings so GPS jumps do not trigger false alerts.',
+            'Backend on Cloudflare Workers that verifies the Firebase identity on every request, manages invite codes that expire after 48 h and sends push notifications (FCM). A scheduled job alerts the group if a phone stops reporting for 2.5 h.',
+            'Firestore security rules tested in the emulator (only the server creates groups and invites; nobody can turn on someone else’s location), plus a progressive web app with a map and a home-screen widget.',
+            'Continuous integration and deployment with GitHub Actions, including an end-to-end test of the app on a virtual Android device.',
+          ],
+          metrics: [
+            { value: '48', label: 'automated tests, plus an Android E2E test' },
+            { value: '3', label: 'layers: Android, web and backend' },
+            { value: '6', label: 'days from first commit to deployment' },
+          ],
+          stack: ['Kotlin', 'Android', 'Cloudflare Workers', 'Firebase', 'JavaScript', 'Leaflet', 'GitHub Actions'],
+          note: 'Private code · available on request',
         },
         {
           name: 'Adaptech · Adaptive Intelligent Tutor',
@@ -684,13 +728,13 @@ export const ui: Record<Lang, Dict> = {
         },
         {
           name: 'Software engineering',
-          items: ['Python', 'JavaScript', 'C++', 'Git', 'Docker', 'Automated testing', 'CI with GitHub Actions', 'Agile / Scrum'],
-          evidence: 'RDS (215 tests and continuous integration), Adaptech',
+          items: ['Python', 'JavaScript', 'Kotlin / Android', 'C++', 'Git', 'Docker', 'Automated testing', 'CI/CD with GitHub Actions', 'Agile / Scrum'],
+          evidence: 'RDS (215 tests and continuous integration), Yatoy (Android app and CI/CD), Adaptech',
         },
         {
           name: 'Web & accessibility',
-          items: ['HTML & CSS', 'Astro', 'Nuxt / Vue', 'Firebase', 'WCAG 2.1 AA', 'PWA'],
-          evidence: 'RDS, RoundTable, this portfolio',
+          items: ['HTML & CSS', 'Astro', 'Nuxt / Vue', 'Firebase', 'Cloudflare Workers', 'WCAG 2.1 AA', 'PWA'],
+          evidence: 'RDS, Yatoy, RoundTable, this portfolio',
         },
         {
           name: 'Robotics & embedded systems',
@@ -708,12 +752,12 @@ export const ui: Record<Lang, Dict> = {
     education: {
       title: 'Education',
       degreesLabel: 'Degrees',
-      certsLabel: 'Certifications',
+      certsLabel: 'Courses & additional training',
       degrees: [
         {
           degree: 'MSc in Intelligent Interactive Systems',
           school: 'Universidad Autónoma de Madrid (UAM)',
-          period: 'Sep 2025 – Jul 2027 (expected)',
+          period: 'Sep 2025 – Jun 2027 (expected)',
           notes: ['Excellence Scholarship', 'Highest distinction (Matrícula de Honor) in Human-Computer Interaction'],
           detail: "Master's thesis on automatic generation of programming exercises with LLMs.",
         },
@@ -727,13 +771,15 @@ export const ui: Record<Lang, Dict> = {
           degree: 'BSc in Computer Science Engineering',
           school: 'Universidad Técnica Particular de Loja (UTPL), Ecuador',
           period: '2018 – 2023',
+          notes: ['Academic and sports merit scholarship'],
           detail: "Bachelor's thesis on AI tools for K-12 education.",
         },
       ],
       certs: [
-        { name: 'ITIL Foundation', issuer: 'Integrate 45', year: '2024' },
+        { name: 'ITIL 4 Foundation · exam-prep course (20 h)', issuer: 'Integra45', year: '2024' },
         { name: 'CCNA: Switching, Routing & Wireless Essentials', issuer: 'Cisco Networking Academy', year: '2022' },
-        { name: 'Project Management & Agile', issuer: 'Santander Open Academy', year: '2024' },
+        { name: 'Project Management & Agile Methodology', issuer: 'Santander Open Academy', year: '2024' },
+        { name: 'Digital Transformation', issuer: 'Santander Open Academy · MIT Professional Education', year: '2024' },
       ],
     },
 
