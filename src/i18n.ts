@@ -12,6 +12,7 @@ export interface FeaturedProject {
   context: string
   summary: string
   role?: string
+  solo?: boolean
   bullets: string[]
   metrics: Metric[]
   stack: string[]
@@ -54,6 +55,7 @@ export interface Dict {
     featuredLabel: string
     otherLabel: string
     contribution: string
+    contributionSolo: string
     results: string
     code: string
     demo: string
@@ -134,11 +136,11 @@ export const ui: Record<Lang, Dict> = {
 
     hero: {
       status: 'Abierto a nuevas oportunidades',
-      greeting: 'Hola, soy',
+      greeting: 'AI Developer · Ingeniero en Computación',
       name: 'David Pillco',
-      role: 'Ingeniero en Computación · IA aplicada y sistemas interactivos',
+      role: 'Aplico machine learning y LLMs a problemas reales.',
       pitch:
-        'Aplico IA a problemas reales. Soy AI Developer en prácticas en HVR Energy, donde desarrollo modelos de mantenimiento predictivo y dashboards de monitorización, y curso el Máster en Sistemas Interactivos Inteligentes de la UAM con beca de excelencia, centrado en tutores inteligentes, LLMs y accesibilidad. Antes, más de 3 años en redes y soporte IT.',
+        'Desarrollo soluciones de IA para el sector energético: modelos de machine learning para mantenimiento predictivo, analítica de datos para la toma de decisiones y reconocimiento de voz en el dispositivo. Curso el Máster en Sistemas Interactivos Inteligentes de la UAM con beca de excelencia, tras más de 3 años en redes y soporte IT.',
       badges: ['Madrid, España', 'Beca de Excelencia · UAM', 'Español nativo · Inglés B2'],
       btnProjects: 'Ver proyectos',
       btnCV: 'Descargar CV',
@@ -157,7 +159,7 @@ export const ui: Record<Lang, Dict> = {
       stats: [
         { value: '3+', label: 'años de experiencia en IT' },
         { value: '3', label: 'países: Ecuador, Hungría y España' },
-        { value: '60+', label: 'pruebas escritas en mi último proyecto' },
+        { value: '215', label: 'pruebas automatizadas en mi último proyecto' },
       ],
     },
 
@@ -167,23 +169,46 @@ export const ui: Record<Lang, Dict> = {
       featuredLabel: 'Destacados',
       otherLabel: 'Otros proyectos',
       contribution: 'Mi aportación',
+      contributionSolo: 'Qué construí',
       results: 'Resultados',
       code: 'Código',
       demo: 'Demo',
       featured: [
         {
-          name: 'RDS · Cita previa médica automatizada',
-          context: 'Máster UAM · Equipo de 3 · 2026',
+          name: 'Soporte técnico remoto con informes por voz',
+          context: 'Proyecto profesional · 2026',
           summary:
-            'Pedir una cita médica con seguro privado exige comprobar la póliza, buscar hueco y confirmar por separado. En equipo desarrollamos un sistema que lo resuelve en un único formulario: verifica el seguro, busca hueco en los hospitales y confirma la cita, en tres idiomas (es, en, zh) y solo con la biblioteca estándar de Python.',
-          role: 'Responsable de 2 de los 4 dominios del sistema: verificación de seguros, y accesibilidad y móvil.',
+            'Atender una incidencia técnica en remoto suele obligar a coordinar a mano la solicitud, la reunión con la empresa de soporte y el informe final. Desarrollé una app Android que automatiza todo el ciclo, desde que alguien pide soporte hasta que el informe queda revisado y archivado, con la transcripción procesada por completo en el móvil.',
+          role: 'Diseñé y desarrollé la app Android y los flujos de Power Automate que la conectan con Microsoft 365.',
+          solo: true,
           bullets: [
-            'Implementé las reglas de seguros (periodo de carencia y autorización previa por especialidad con caducidad) sin modificar el contrato común entre dominios, con 23 pruebas propias.',
+            'Formulario de solicitud conectado con flujos de Power Automate: registra el caso en SharePoint, envía los avisos por correo y crea la reunión de Teams con la empresa de soporte.',
+            'Al terminar, el técnico dicta el informe y la app lo genera en el propio móvil con whisper.cpp (C++ y JNI): sin conexión, sin que el audio salga del dispositivo y con vocabulario técnico configurable y traducción al inglés.',
+            'Algoritmo de audio que acorta las pausas largas según el ruido de fondo para no perder frases, con tres modelos de voz y la librería optimizada según el procesador.',
+            'El informe pasa por revisión, se guarda en SharePoint y sus conclusiones permiten abrir un caso nuevo si la instalación necesita otra intervención.',
+            'Integración continua que compila la librería nativa y el APK, valida la transcripción con audio sintetizado y prueba la app en un Android virtual.',
+          ],
+          metrics: [
+            { value: '0', label: 'audios enviados fuera del móvil' },
+            { value: '3', label: 'modelos de voz en el dispositivo' },
+            { value: '4', label: 'servicios de Microsoft 365 conectados' },
+          ],
+          stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'Power Automate', 'SharePoint', 'Microsoft Teams', 'GitHub Actions'],
+          note: 'Código privado',
+        },
+        {
+          name: 'RDS · Cita previa médica automatizada',
+          context: 'Máster UAM · Proyecto en equipo · 2026',
+          summary:
+            'Pedir una cita médica con seguro privado exige comprobar la póliza, buscar hueco y confirmar por separado. Desarrollamos un sistema que lo resuelve en un único formulario: verifica el seguro, busca hueco en los hospitales y confirma la cita, en tres idiomas y solo con la biblioteca estándar de Python.',
+          role: 'Participé en todo el desarrollo, del backend a la interfaz.',
+          bullets: [
+            'Implementé las reglas de seguros (periodo de carencia y autorización previa por especialidad con caducidad) sin modificar el contrato común entre dominios, con 23 pruebas.',
             'Llevé la interfaz a WCAG 2.1 AA: panel de accesibilidad propio (tamaño de texto, tema, contraste alto ≥ 7:1 y menos animaciones), errores por campo y revisión antes de reservar, con 39 pruebas de accesibilidad.',
             'Añadí la exportación de la cita al calendario (.ics generado en el navegador, sin datos personales) y su impresión.',
           ],
           metrics: [
-            { value: '215', label: 'pruebas automatizadas (60+ mías)' },
+            { value: '215', label: 'pruebas automatizadas' },
             { value: 'AA', label: 'WCAG 2.1' },
             { value: '0', label: 'dependencias externas' },
           ],
@@ -198,11 +223,12 @@ export const ui: Record<Lang, Dict> = {
           note: 'Repositorio del equipo',
         },
         {
-          name: 'Yatoy · Avisos de llegada y salida en tiempo real',
+          name: 'Yatoy · Geolocalización en tiempo real, segura y automática',
           context: 'Proyecto individual · 2026',
           summary:
             'Saber si alguien ha llegado bien suele obligar a preguntar o a compartir la ubicación sin control. Diseñé un sistema que avisa automáticamente cuando alguien llega a sus lugares habituales o sale de ellos, con la ubicación compartida de forma voluntaria, siempre visible y que se puede pausar en cualquier momento.',
-          role: 'Diseño, desarrollo y despliegue de principio a fin: app Android, web, servidor, base de datos y CI/CD.',
+          role: 'Diseñé, desarrollé y desplegué la app Android, la web, el servidor, la base de datos y la integración continua.',
+          solo: true,
           bullets: [
             'App Android en Kotlin con servicio en primer plano y geocercas. Un detector propio, independiente de Android y cubierto por pruebas, confirma cada llegada o salida con varias mediciones para no avisar por los saltos del GPS.',
             'Servidor en Cloudflare Workers que verifica la identidad de Firebase en cada petición, gestiona invitaciones con código que caduca a las 48 h y envía notificaciones push (FCM). Una tarea programada avisa si un móvil deja de dar señal durante 2,5 h.',
@@ -220,6 +246,7 @@ export const ui: Record<Lang, Dict> = {
         {
           name: 'Adaptech · Tutor inteligente adaptativo',
           context: 'Máster UAM · Proyecto individual',
+          solo: true,
           summary:
             'Los tutores de programación suelen tratar igual a todos los estudiantes y, para personalizar, dependen de cuestionarios que interrumpen. Adaptech es un tutor inteligente para aprender Python que infiere el perfil del estudiante a partir de cómo escribe y ejecuta código, y adapta en tiempo real los retos y la ayuda.',
           bullets: [
@@ -246,8 +273,8 @@ export const ui: Record<Lang, Dict> = {
             'El SVR fue el mejor modelo (R² = 0,82 en test) frente al 0,54 de Ridge: la relación con la demanda es claramente no lineal.',
           ],
           metrics: [
-            { value: '0,82', label: 'R² en test con SVR' },
-            { value: '0,54', label: 'R² con el modelo lineal' },
+            { value: '0,82', label: 'R² en test (SVR)' },
+            { value: '4', label: 'modelos comparados con validación cruzada' },
           ],
           stack: ['Python', 'scikit-learn', 'pandas', 'seaborn'],
           code: 'https://github.com/davidpill47/seoul-bike-sharing-prediction',
@@ -255,23 +282,16 @@ export const ui: Record<Lang, Dict> = {
       ],
       other: [
         {
-          name: 'Informes técnicos por voz con IA en el dispositivo',
-          context: 'Proyecto individual · 2026',
-          desc: 'Redactar el informe de una intervención técnica lleva tiempo, y el dictado genérico falla con la terminología y depende de la conexión. Desarrollé una app Android en la que el técnico dicta el informe por apartados mientras trabaja y obtiene el texto listo para compartir, procesado por completo en el móvil: sin conexión y sin que el audio salga del dispositivo. Integré whisper.cpp en C++ mediante JNI, con tres modelos y carga de la librería optimizada según el procesador; diseñé un algoritmo de audio que acorta las pausas largas según el ruido de fondo para no perder frases, y añadí vocabulario técnico configurable y traducción al inglés. La CI compila la librería nativa y el APK, valida la transcripción con audio sintetizado y prueba la app en un Android virtual.',
-          stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'GitHub Actions'],
-          note: 'Código privado',
-        },
-        {
           name: 'Robot cuadrúpedo con ROS2',
           context: 'Máster UAM · Proyecto en equipo',
-          desc: 'Un robot cuadrúpedo que se desplaza de forma autónoma necesita detectar obstáculos y reaccionar a tiempo. En equipo desarrollamos el software de un robot perro real con arquitectura multinodo en ROS2 (visión con OpenCV, control por mando y telemetría de batería), desplegado con Docker en una Raspberry Pi. Mi parte: los nodos del sensor de ultrasonidos y de evasión de obstáculos, su integración con las acciones de movimiento y los avisos sonoros durante las maniobras.',
+          desc: 'Software de un robot perro real en ROS2, desplegado con Docker en una Raspberry Pi. Desarrollé la detección por ultrasonidos y la evasión de obstáculos, integradas con las acciones de movimiento.',
           stack: ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi'],
           note: 'Repositorio privado del equipo',
         },
         {
           name: 'RoundTable · Decisiones en grupo',
           context: 'Máster UAM · Proyecto en equipo',
-          desc: 'Tomar una decisión en grupo por mensajes se alarga y cuesta ver el consenso. En equipo desarrollamos una aplicación web progresiva para decidir en tiempo real: crear una mesa, invitar participantes, proponer opciones y votar. Desarrollé la fase de votación y la visualización de los resultados en tiempo real, y colaboré en el resto de la aplicación.',
+          desc: 'Aplicación web progresiva para decidir en grupo en tiempo real: crear una mesa, proponer opciones y votar. Desarrollé la votación y los resultados en tiempo real, y colaboré en el resto de la aplicación.',
           stack: ['Nuxt 4', 'Vue 3', 'Vuetify', 'Pinia', 'Firebase'],
           code: 'https://github.com/acevezl/roundtable-app',
         },
@@ -363,7 +383,7 @@ export const ui: Record<Lang, Dict> = {
         {
           name: 'IA y machine learning',
           items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Modelos predictivos', 'APIs de LLMs (OpenAI, Gemini)', 'Voz a texto (whisper.cpp)'],
-          evidence: 'HVR Energy (mantenimiento predictivo), TFM, Adaptech, predicción en Seúl, informes técnicos por voz',
+          evidence: 'HVR Energy (mantenimiento predictivo), TFM, Adaptech, predicción en Seúl, soporte remoto con informes por voz',
         },
         {
           name: 'Datos y automatización',
@@ -406,10 +426,11 @@ export const ui: Record<Lang, Dict> = {
           detail: 'TFM sobre generación automática de ejercicios de programación con LLMs.',
         },
         {
-          degree: 'Movilidad internacional · Asignaturas del Máster en Data Science',
+          degree: 'Movilidad internacional · Asignaturas de Data Science',
           school: 'Eötvös Loránd University (ELTE), Budapest',
           period: 'Sep 2024 – Feb 2025',
           detail: 'Docencia en inglés.',
+          notes: ['Beca Stipendium Hungaricum'],
         },
         {
           degree: 'Ingeniería en Ciencias de la Computación',
@@ -476,11 +497,11 @@ export const ui: Record<Lang, Dict> = {
 
     hero: {
       status: 'Open to new opportunities',
-      greeting: "Hi, I'm",
+      greeting: 'AI Developer · Computer Science Engineer',
       name: 'David Pillco',
-      role: 'Computer Science Engineer · Applied AI & Interactive Systems',
+      role: 'I apply machine learning and LLMs to real-world problems.',
       pitch:
-        "I apply AI to real problems. I'm an AI Developer intern at HVR Energy, building predictive-maintenance models and monitoring dashboards, and I'm studying the MSc in Intelligent Interactive Systems at UAM on an excellence scholarship, focused on intelligent tutors, LLMs and accessibility. Before that, 3+ years in networking and IT support.",
+        "I build AI solutions for the energy sector: machine learning models for predictive maintenance, data analytics for decision-making and on-device speech recognition. I'm studying the MSc in Intelligent Interactive Systems at UAM on an excellence scholarship, after 3+ years in networking and IT support.",
       badges: ['Madrid, Spain', 'Excellence Scholarship · UAM', 'Native Spanish · English B2'],
       btnProjects: 'View projects',
       btnCV: 'Download CV',
@@ -499,7 +520,7 @@ export const ui: Record<Lang, Dict> = {
       stats: [
         { value: '3+', label: 'years of IT experience' },
         { value: '3', label: 'countries: Ecuador, Hungary and Spain' },
-        { value: '60+', label: 'tests written in my latest project' },
+        { value: '215', label: 'automated tests in my latest project' },
       ],
     },
 
@@ -509,23 +530,46 @@ export const ui: Record<Lang, Dict> = {
       featuredLabel: 'Featured',
       otherLabel: 'More projects',
       contribution: 'My contribution',
+      contributionSolo: 'What I built',
       results: 'Results',
       code: 'Code',
       demo: 'Demo',
       featured: [
         {
-          name: 'RDS · Automated Medical Appointment Booking',
-          context: "UAM Master's · Team of 3 · 2026",
+          name: 'Remote technical support with voice reports',
+          context: 'Professional project · 2026',
           summary:
-            'Booking a medical appointment with private insurance means checking the policy, finding a slot and confirming separately. As a team, we built a system that handles it in a single form: it verifies the insurance, finds a free slot across hospitals and confirms the appointment, in three languages (es, en, zh) using only the Python standard library.',
-          role: 'Owner of 2 of the 4 system domains: insurance verification, and accessibility & mobile.',
+            'Handling a technical incident remotely usually means coordinating the request, the meeting with the support company and the final report by hand. I built an Android app that automates the whole cycle, from the moment someone asks for support until the report is reviewed and filed, with transcription processed entirely on the phone.',
+          role: 'Designed and built the Android app and the Power Automate flows that connect it to Microsoft 365.',
+          solo: true,
           bullets: [
-            'Implemented the insurance rules (waiting periods and per-specialty prior authorization with expiry) without changing the shared contract between domains, backed by 23 tests of my own.',
+            'Support request form connected to Power Automate flows: it logs the case in SharePoint, sends the email notifications and creates the Teams meeting with the support company.',
+            'Afterwards, the technician dictates the report and the app generates it on the phone with whisper.cpp (C++ and JNI): offline, the audio never leaves the device, with a configurable technical vocabulary and translation into English.',
+            'An audio algorithm that shortens long pauses based on background noise so no sentence is lost, with three speech models and the library optimized for each processor.',
+            'The report goes through review, is stored in SharePoint, and its conclusions can open a new case when the site needs another intervention.',
+            'Continuous integration that builds the native library and the APK, validates the transcription with synthesized audio and tests the app on a virtual Android device.',
+          ],
+          metrics: [
+            { value: '0', label: 'audio files sent off the phone' },
+            { value: '3', label: 'on-device speech models' },
+            { value: '4', label: 'Microsoft 365 services connected' },
+          ],
+          stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'Power Automate', 'SharePoint', 'Microsoft Teams', 'GitHub Actions'],
+          note: 'Private code',
+        },
+        {
+          name: 'RDS · Automated Medical Appointment Booking',
+          context: "UAM Master's · Team project · 2026",
+          summary:
+            'Booking a medical appointment with private insurance means checking the policy, finding a slot and confirming separately. We built a system that handles it in a single form: it verifies the insurance, finds a free slot across hospitals and confirms the appointment, in three languages, using only the Python standard library.',
+          role: 'Worked across the whole build, from the backend to the interface.',
+          bullets: [
+            'Implemented the insurance rules (waiting periods and per-specialty prior authorization with expiry) without changing the shared contract between domains, backed by 23 tests.',
             'Brought the interface to WCAG 2.1 AA: a custom accessibility panel (text size, theme, high contrast ≥ 7:1 and reduced motion), per-field errors and a review step before booking, with 39 accessibility tests.',
             'Added calendar export (an .ics file generated in the browser, with no personal data) and printing for confirmed appointments.',
           ],
           metrics: [
-            { value: '215', label: 'automated tests (60+ mine)' },
+            { value: '215', label: 'automated tests' },
             { value: 'AA', label: 'WCAG 2.1' },
             { value: '0', label: 'external dependencies' },
           ],
@@ -540,11 +584,12 @@ export const ui: Record<Lang, Dict> = {
           note: 'Team repository',
         },
         {
-          name: 'Yatoy · Real-time arrival and departure alerts',
+          name: 'Yatoy · Real-time geolocation, secure and automatic',
           context: 'Solo project · 2026',
           summary:
             'Knowing whether someone has arrived safely usually means asking, or sharing a location with no control over it. I designed a system that automatically lets a trusted group know when someone arrives at or leaves their usual places, with location sharing that is voluntary, always visible and can be paused at any time.',
-          role: 'Designed, built and deployed end to end: Android app, web app, backend, database and CI/CD.',
+          role: 'Designed, built and deployed the Android app, web app, backend, database and continuous integration.',
+          solo: true,
           bullets: [
             'Android app in Kotlin with a foreground service and geofences. A custom detector, independent of Android and covered by tests, confirms each arrival or departure across several readings so GPS jumps do not trigger false alerts.',
             'Backend on Cloudflare Workers that verifies the Firebase identity on every request, manages invite codes that expire after 48 h and sends push notifications (FCM). A scheduled job alerts the group if a phone stops reporting for 2.5 h.',
@@ -562,6 +607,7 @@ export const ui: Record<Lang, Dict> = {
         {
           name: 'Adaptech · Adaptive Intelligent Tutor',
           context: "UAM Master's · Solo project",
+          solo: true,
           summary:
             'Programming tutors tend to treat every student the same and rely on disruptive questionnaires to personalize. Adaptech is an intelligent tutor for learning Python that infers the student\'s profile from how they write and run code, and adapts challenges and help in real time.',
           bullets: [
@@ -588,8 +634,8 @@ export const ui: Record<Lang, Dict> = {
             'SVR was the best model (R² = 0.82 on test) versus 0.54 for Ridge, showing that the relationship is clearly non-linear.',
           ],
           metrics: [
-            { value: '0.82', label: 'test R² with SVR' },
-            { value: '0.54', label: 'test R² with the linear model' },
+            { value: '0.82', label: 'test R² (SVR)' },
+            { value: '4', label: 'models compared with cross-validation' },
           ],
           stack: ['Python', 'scikit-learn', 'pandas', 'seaborn'],
           code: 'https://github.com/davidpill47/seoul-bike-sharing-prediction',
@@ -597,23 +643,16 @@ export const ui: Record<Lang, Dict> = {
       ],
       other: [
         {
-          name: 'On-device AI voice reports for technical support',
-          context: 'Solo project · 2026',
-          desc: 'Writing up a technical intervention takes time, and generic dictation struggles with technical terms and needs a connection. I built an Android app where the technician dictates the report section by section while working and gets text ready to share, processed entirely on the phone: offline, and the audio never leaves the device. I integrated whisper.cpp in C++ through JNI, with three models and automatic loading of the library optimized for the phone’s processor; designed an audio algorithm that shortens long pauses based on background noise so no sentence is lost; and added a configurable technical vocabulary and translation into English. CI builds the native library and the APK, validates the transcription with synthesized audio and tests the app on a virtual Android device.',
-          stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'GitHub Actions'],
-          note: 'Private code',
-        },
-        {
           name: 'ROS2 Quadruped Robot',
           context: "UAM Master's · Team project",
-          desc: "A quadruped robot that moves autonomously needs to detect obstacles and react in time. As a team, we built the software for a real robot dog with a multi-node ROS2 architecture (OpenCV vision, gamepad control and battery telemetry), deployed with Docker on a Raspberry Pi. My part: the ultrasonic sensor and obstacle-avoidance nodes, their integration with the robot's movement actions, and audio cues during manoeuvres.",
+          desc: 'Software for a real robot dog in ROS2, deployed with Docker on a Raspberry Pi. I built the ultrasonic obstacle detection and avoidance, integrated with the movement actions.',
           stack: ['ROS2', 'Python', 'OpenCV', 'Docker', 'Raspberry Pi'],
           note: 'Private team repository',
         },
         {
           name: 'RoundTable · Group Decision-Making',
           context: "UAM Master's · Team project",
-          desc: 'Making a group decision over chat drags on and makes consensus hard to see. As a team, we built a progressive web app for deciding in real time: create a table, invite participants, propose options and vote. I built the voting phase and the real-time results view, and contributed to the rest of the app.',
+          desc: 'Progressive web app for real-time group decisions: create a table, propose options and vote. I built the voting and the real-time results, and contributed to the rest of the app.',
           stack: ['Nuxt 4', 'Vue 3', 'Vuetify', 'Pinia', 'Firebase'],
           code: 'https://github.com/acevezl/roundtable-app',
         },
@@ -705,7 +744,7 @@ export const ui: Record<Lang, Dict> = {
         {
           name: 'AI & machine learning',
           items: ['Python', 'scikit-learn', 'PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'OpenCV', 'Predictive models', 'LLM APIs (OpenAI, Gemini)', 'Speech-to-text (whisper.cpp)'],
-          evidence: "HVR Energy (predictive maintenance), master's thesis, Adaptech, Seoul demand prediction, on-device voice reports",
+          evidence: "HVR Energy (predictive maintenance), master's thesis, Adaptech, Seoul demand prediction, remote support with voice reports",
         },
         {
           name: 'Data & automation',
@@ -748,10 +787,11 @@ export const ui: Record<Lang, Dict> = {
           detail: "Master's thesis on automatic generation of programming exercises with LLMs.",
         },
         {
-          degree: "International exchange · Courses from the MSc in Data Science",
+          degree: 'International exchange · Data Science courses',
           school: 'Eötvös Loránd University (ELTE), Budapest',
           period: 'Sep 2024 – Feb 2025',
           detail: 'Taught in English.',
+          notes: ['Stipendium Hungaricum Scholarship'],
         },
         {
           degree: 'BSc in Computer Science Engineering',

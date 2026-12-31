@@ -26,7 +26,7 @@ const t = d.projects
 
             {p.role && <p class="feature__role">{p.role}</p>}
 
-            <p class="feature__sub">{t.contribution}</p>
+            <p class="feature__sub">{p.solo ? t.contributionSolo : t.contribution}</p>
             <ul class="feature__bullets">
               {p.bullets.map((b) => <li>{b}</li>)}
             </ul>

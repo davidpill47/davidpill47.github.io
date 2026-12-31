@@ -14,11 +14,6 @@ const c = d.contact
 <section id="hero" class="hero" aria-labelledby="hero-name">
   <div class="hero__container">
     <div class="hero__content">
-      <p class="hero__status">
-        <span class="hero__status-dot" aria-hidden="true"></span>
-        {t.status}
-      </p>
-
       <p class="hero__greeting">{t.greeting}</p>
       <h1 class="hero__name" id="hero-name">{t.name}<span class="hero__cursor" aria-hidden="true">_</span></h1>
       <p class="hero__role">{t.role}</p>
@@ -74,10 +69,10 @@ const c = d.contact
       <div class="hero__avatar-ring">
         <img
           class="hero__avatar"
-          src="/avatar.jpeg"
+          src="/avatar-hero.jpg"
           alt={lang === 'en' ? 'Portrait of David Pillco' : 'Retrato de David Pillco'}
-          width="448"
-          height="512"
+          width="560"
+          height="560"
           fetchpriority="high"
           decoding="async"
         />
@@ -250,17 +245,28 @@ const c = d.contact
   /* ── Avatar ── */
   .hero__visual {
     position: relative;
-    width: 280px;
-    height: 280px;
+    width: 300px;
+    height: 300px;
     flex-shrink: 0;
     animation: fadeIn 0.8s ease both 0.3s;
   }
 
+  /* Soft disc behind the photo, offset for depth */
+  .hero__visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(var(--accent-rgb), 0.1);
+    transform: translate(12px, 10px);
+  }
+
   .hero__avatar-ring {
+    position: relative;
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    padding: 4px;
+    padding: 5px;
     background: linear-gradient(135deg, var(--color-accent-bright), transparent 65%);
   }
 
@@ -307,7 +313,8 @@ const c = d.contact
   @media (max-width: 860px) {
     .hero { padding-top: 6rem; min-height: auto; }
     .hero__container { grid-template-columns: 1fr; gap: 2.5rem; }
-    .hero__visual { order: -1; width: 180px; height: 180px; }
+    .hero__visual { order: -1; width: 150px; height: 150px; justify-self: center; }
+    .hero__visual::before { transform: translate(6px, 6px); }
   }
 
   @media (max-width: 640px) {
