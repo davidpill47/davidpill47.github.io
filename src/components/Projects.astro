@@ -18,7 +18,7 @@ const t = d.projects
     <h3 class="eyebrow projects__label">{t.featuredLabel}</h3>
     <div class="featured">
       {t.featured.map((p) => (
-        <article class="feature reveal">
+        <article class={p.image || p.metrics.length ? 'feature reveal' : 'feature feature--single reveal'}>
           <div class="feature__main">
             <p class="feature__context">{p.context}</p>
             <h4 class="feature__name">{p.name}</h4>
@@ -51,7 +51,7 @@ const t = d.projects
             </div>
           </div>
 
-          <aside class="feature__aside" aria-label={`${t.results}: ${p.name}`}>
+          {(p.image || p.metrics.length > 0) && <aside class="feature__aside" aria-label={`${t.results}: ${p.name}`}>
             {p.image && (
               <figure class="feature__shot">
                 <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
@@ -65,7 +65,7 @@ const t = d.projects
                 </div>
               ))}
             </dl>
-          </aside>
+          </aside>}
         </article>
       ))}
     </div>
@@ -105,6 +105,9 @@ const t = d.projects
     flex-direction: column;
     gap: 1.25rem;
   }
+
+  .feature--single { grid-template-columns: minmax(0, 1fr) !important; }
+  .feature--single .feature__main { max-width: 780px; }
 
   .feature {
     display: grid;

@@ -45,10 +45,10 @@ const person = {
   '@type': 'Person',
   name: 'David Pillco',
   alternateName: 'David Andrés Pillco Yaruqui',
-  jobTitle: d.hero.role,
+  jobTitle: 'AI Developer',
   description,
   url: canonical,
-  image: `${site}/avatar.jpeg`,
+  image: `${site}/avatar-hero.jpg`,
   email: `mailto:${d.contact.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
   worksFor: { '@type': 'Organization', name: 'HVR Energy' },
@@ -91,7 +91,7 @@ const person = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`David Pillco · ${d.hero.role}`} />
+    <meta property="og:image:alt" content={`David Pillco · ${d.hero.greeting}`} />
     <meta property="og:locale" content={d.meta.locale} />
     <meta property="og:locale:alternate" content={isEn ? 'es_ES' : 'en_US'} />
     <meta property="profile:first_name" content="David" />

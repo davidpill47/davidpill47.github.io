@@ -112,9 +112,9 @@ export const ui: Record<Lang, Dict> = {
   // ──────────────────────────────────────────────────────────
   es: {
     meta: {
-      title: 'David Pillco · Ingeniero en Computación · IA y sistemas interactivos',
+      title: 'David Pillco · AI Developer · Machine learning y LLMs',
       description:
-        'Portfolio de David Pillco, ingeniero en computación en Madrid. Máster en Sistemas Interactivos Inteligentes (UAM). Proyectos de IA aplicada, sistemas adaptativos, accesibilidad y desarrollo de software.',
+        'Portfolio de David Pillco, AI Developer e ingeniero en computación en Madrid: machine learning, LLMs y analítica de datos aplicados a problemas reales. Máster en Sistemas Interactivos Inteligentes (UAM).',
       locale: 'es_ES',
     },
     a11y: {
@@ -178,20 +178,20 @@ export const ui: Record<Lang, Dict> = {
           name: 'Soporte técnico remoto con informes por voz',
           context: 'Proyecto profesional · 2026',
           summary:
-            'Atender una incidencia técnica en remoto suele obligar a coordinar a mano la solicitud, la reunión con la empresa de soporte y el informe final. Desarrollé una app Android que automatiza todo el ciclo, desde que alguien pide soporte hasta que el informe queda revisado y archivado, con la transcripción procesada por completo en el móvil.',
+            'Gestionar el soporte técnico con una empresa externa exigía mucha coordinación manual: solicitudes, seguimiento e informes. Desarrollé una app Android que optimiza todo el proceso: automatiza la comunicación y el seguimiento con flujos de Power Automate y genera los informes a partir de un audio, procesado por completo en el móvil.',
           role: 'Diseñé y desarrollé la app Android y los flujos de Power Automate que la conectan con Microsoft 365.',
           solo: true,
           bullets: [
-            'Formulario de solicitud conectado con flujos de Power Automate: registra el caso en SharePoint, envía los avisos por correo y crea la reunión de Teams con la empresa de soporte.',
+            'Automatización del proceso con flujos de Power Automate: registro de casos en SharePoint, comunicación con la empresa de soporte, seguimiento de respuestas y reuniones de Teams.',
             'Al terminar, el técnico dicta el informe y la app lo genera en el propio móvil con whisper.cpp (C++ y JNI): sin conexión, sin que el audio salga del dispositivo y con vocabulario técnico configurable y traducción al inglés.',
             'Algoritmo de audio que acorta las pausas largas según el ruido de fondo para no perder frases, con tres modelos de voz y la librería optimizada según el procesador.',
             'El informe pasa por revisión, se guarda en SharePoint y sus conclusiones permiten abrir un caso nuevo si la instalación necesita otra intervención.',
             'Integración continua que compila la librería nativa y el APK, valida la transcripción con audio sintetizado y prueba la app en un Android virtual.',
           ],
           metrics: [
-            { value: '0', label: 'audios enviados fuera del móvil' },
-            { value: '3', label: 'modelos de voz en el dispositivo' },
-            { value: '4', label: 'servicios de Microsoft 365 conectados' },
+            { value: '4', label: 'etapas del soporte automatizadas' },
+            { value: '1', label: 'audio para generar el informe técnico' },
+            { value: '100 %', label: 'transcripción en el móvil, sin conexión' },
           ],
           stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'Power Automate', 'SharePoint', 'Microsoft Teams', 'GitHub Actions'],
           note: 'Código privado',
@@ -208,8 +208,8 @@ export const ui: Record<Lang, Dict> = {
             'Añadí la exportación de la cita al calendario (.ics generado en el navegador, sin datos personales) y su impresión.',
           ],
           metrics: [
-            { value: '215', label: 'pruebas automatizadas' },
-            { value: 'AA', label: 'WCAG 2.1' },
+            { value: '215', label: 'pruebas automatizadas en CI' },
+            { value: 'AA', label: 'accesibilidad WCAG 2.1' },
             { value: '0', label: 'dependencias externas' },
           ],
           stack: ['Python', 'SQLite', 'JavaScript', 'HTML/CSS', 'unittest', 'GitHub Actions'],
@@ -236,9 +236,9 @@ export const ui: Record<Lang, Dict> = {
             'Integración y despliegue continuos con GitHub Actions, incluida una prueba de extremo a extremo de la app en un Android virtual.',
           ],
           metrics: [
-            { value: '48', label: 'pruebas automatizadas, más una E2E en Android' },
-            { value: '3', label: 'capas: Android, web y servidor' },
-            { value: '6', label: 'días del primer commit al despliegue' },
+            { value: '48', label: 'pruebas automatizadas y una E2E' },
+            { value: '3', label: 'plataformas: Android, web y servidor' },
+            { value: '6', label: 'días del primer commit a producción' },
           ],
           stack: ['Kotlin', 'Android', 'Cloudflare Workers', 'Firebase', 'JavaScript', 'Leaflet', 'GitHub Actions'],
           note: 'Código privado · disponible bajo petición',
@@ -255,9 +255,9 @@ export const ui: Record<Lang, Dict> = {
             'Genera respuestas pedagógicas adaptadas a cada perfil con la API de Gemini.',
           ],
           metrics: [
-            { value: '4', label: 'rasgos inferidos' },
-            { value: '7', label: 'perfiles de estudiante' },
-            { value: '12', label: 'retos en 3 niveles' },
+            { value: '4', label: 'rasgos de personalidad inferidos' },
+            { value: '7', label: 'perfiles para adaptar la ayuda' },
+            { value: '12', label: 'retos en 3 niveles de dificultad' },
           ],
           stack: ['JavaScript', 'Monaco Editor', 'Skulpt', 'Gemini API'],
           code: 'https://github.com/davidpill47/AdapTech',
@@ -273,7 +273,7 @@ export const ui: Record<Lang, Dict> = {
             'El SVR fue el mejor modelo (R² = 0,82 en test) frente al 0,54 de Ridge: la relación con la demanda es claramente no lineal.',
           ],
           metrics: [
-            { value: '0,82', label: 'R² en test (SVR)' },
+            { value: '0,82', label: 'R² en test con SVR' },
             { value: '4', label: 'modelos comparados con validación cruzada' },
           ],
           stack: ['Python', 'scikit-learn', 'pandas', 'seaborn'],
@@ -473,9 +473,9 @@ export const ui: Record<Lang, Dict> = {
   // ──────────────────────────────────────────────────────────
   en: {
     meta: {
-      title: 'David Pillco · Computer Science Engineer · Applied AI & Interactive Systems',
+      title: 'David Pillco · AI Developer · Machine learning & LLMs',
       description:
-        'Portfolio of David Pillco, a computer science engineer based in Madrid. MSc in Intelligent Interactive Systems (UAM). Projects in applied AI, adaptive systems, accessibility and software development.',
+        'Portfolio of David Pillco, AI Developer and computer science engineer based in Madrid: machine learning, LLMs and data analytics applied to real-world problems. MSc in Intelligent Interactive Systems (UAM).',
       locale: 'en_US',
     },
     a11y: {
@@ -539,20 +539,20 @@ export const ui: Record<Lang, Dict> = {
           name: 'Remote technical support with voice reports',
           context: 'Professional project · 2026',
           summary:
-            'Handling a technical incident remotely usually means coordinating the request, the meeting with the support company and the final report by hand. I built an Android app that automates the whole cycle, from the moment someone asks for support until the report is reviewed and filed, with transcription processed entirely on the phone.',
+            'Managing technical support with an external company required a lot of manual coordination: requests, follow-up and reports. I built an Android app that streamlines the whole process: it automates communication and follow-up with Power Automate flows and generates reports from a single audio recording, processed entirely on the phone.',
           role: 'Designed and built the Android app and the Power Automate flows that connect it to Microsoft 365.',
           solo: true,
           bullets: [
-            'Support request form connected to Power Automate flows: it logs the case in SharePoint, sends the email notifications and creates the Teams meeting with the support company.',
+            'Process automation with Power Automate flows: case logging in SharePoint, communication with the support company, response tracking and Teams meetings.',
             'Afterwards, the technician dictates the report and the app generates it on the phone with whisper.cpp (C++ and JNI): offline, the audio never leaves the device, with a configurable technical vocabulary and translation into English.',
             'An audio algorithm that shortens long pauses based on background noise so no sentence is lost, with three speech models and the library optimized for each processor.',
             'The report goes through review, is stored in SharePoint, and its conclusions can open a new case when the site needs another intervention.',
             'Continuous integration that builds the native library and the APK, validates the transcription with synthesized audio and tests the app on a virtual Android device.',
           ],
           metrics: [
-            { value: '0', label: 'audio files sent off the phone' },
-            { value: '3', label: 'on-device speech models' },
-            { value: '4', label: 'Microsoft 365 services connected' },
+            { value: '4', label: 'support stages automated' },
+            { value: '1', label: 'audio recording to generate the technical report' },
+            { value: '100%', label: 'on-phone transcription, offline' },
           ],
           stack: ['Java', 'Android', 'C++', 'JNI', 'whisper.cpp', 'Power Automate', 'SharePoint', 'Microsoft Teams', 'GitHub Actions'],
           note: 'Private code',
@@ -569,8 +569,8 @@ export const ui: Record<Lang, Dict> = {
             'Added calendar export (an .ics file generated in the browser, with no personal data) and printing for confirmed appointments.',
           ],
           metrics: [
-            { value: '215', label: 'automated tests' },
-            { value: 'AA', label: 'WCAG 2.1' },
+            { value: '215', label: 'automated tests in CI' },
+            { value: 'AA', label: 'WCAG 2.1 accessibility' },
             { value: '0', label: 'external dependencies' },
           ],
           stack: ['Python', 'SQLite', 'JavaScript', 'HTML/CSS', 'unittest', 'GitHub Actions'],
@@ -597,9 +597,9 @@ export const ui: Record<Lang, Dict> = {
             'Continuous integration and deployment with GitHub Actions, including an end-to-end test of the app on a virtual Android device.',
           ],
           metrics: [
-            { value: '48', label: 'automated tests, plus an Android E2E test' },
-            { value: '3', label: 'layers: Android, web and backend' },
-            { value: '6', label: 'days from first commit to deployment' },
+            { value: '48', label: 'automated tests and one E2E test' },
+            { value: '3', label: 'platforms: Android, web and backend' },
+            { value: '6', label: 'days from first commit to production' },
           ],
           stack: ['Kotlin', 'Android', 'Cloudflare Workers', 'Firebase', 'JavaScript', 'Leaflet', 'GitHub Actions'],
           note: 'Private code · available on request',
@@ -616,9 +616,9 @@ export const ui: Record<Lang, Dict> = {
             'Generates profile-specific pedagogical feedback with the Gemini API.',
           ],
           metrics: [
-            { value: '4', label: 'inferred traits' },
-            { value: '7', label: 'student profiles' },
-            { value: '12', label: 'challenges across 3 levels' },
+            { value: '4', label: 'personality traits inferred' },
+            { value: '7', label: 'profiles to adapt the help' },
+            { value: '12', label: 'challenges across 3 difficulty levels' },
           ],
           stack: ['JavaScript', 'Monaco Editor', 'Skulpt', 'Gemini API'],
           code: 'https://github.com/davidpill47/AdapTech',
@@ -634,7 +634,7 @@ export const ui: Record<Lang, Dict> = {
             'SVR was the best model (R² = 0.82 on test) versus 0.54 for Ridge, showing that the relationship is clearly non-linear.',
           ],
           metrics: [
-            { value: '0.82', label: 'test R² (SVR)' },
+            { value: '0.82', label: 'test R² with SVR' },
             { value: '4', label: 'models compared with cross-validation' },
           ],
           stack: ['Python', 'scikit-learn', 'pandas', 'seaborn'],
