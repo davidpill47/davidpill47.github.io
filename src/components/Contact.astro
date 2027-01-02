@@ -99,6 +99,7 @@ const t = d.contact
           <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
         </div>
         <input type="hidden" name="_language" value={lang} />
+        <input type="hidden" name="subject" value={lang === 'en' ? '[Portfolio] Nuevo mensaje de {{ name }} (web en inglés)' : '[Portfolio] Nuevo mensaje de {{ name }}'} />
 
         <button type="submit" class="btn btn--primary form__btn">
           <span class="form__btn-text">{t.formSend}</span>
